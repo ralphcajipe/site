@@ -715,6 +715,40 @@ a:hover {
     overflow-y: auto;
     margin-bottom: 6px;
     font-size: 12px;
+    padding-right: 4px;
+}
+
+.terminal-body,
+.terminal-output,
+.window-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kali-border) transparent;
+}
+
+.terminal-body::-webkit-scrollbar,
+.terminal-output::-webkit-scrollbar,
+.window-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track,
+.terminal-output::-webkit-scrollbar-track,
+.window-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb,
+.terminal-output::-webkit-scrollbar-thumb,
+.window-scroll::-webkit-scrollbar-thumb {
+    background: var(--kali-border);
+    border-radius: 3px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover,
+.terminal-output::-webkit-scrollbar-thumb:hover,
+.window-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--kali-border-focused);
 }
 
 .term-line-cmd {

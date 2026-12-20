@@ -400,78 +400,91 @@ function wireTerminal() {
         printLine(`switched to ${theme}`, 'term-line-ok');
     }
 
+    function executeSingle(cmd) {
+        if (cmd === 'help') {
+            printLine('commands: whoami, neofetch, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, clear (tab to autocomplete, ctrl+l to clear)', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'clear') {
+            output.textContent = '';
+            return true;
+        }
+        if (cmd === 'neofetch') {
+            printLine('OS: Kali Linux  |  Shell: zsh  |  WM: GNOME/xfwm4', 'term-line-path');
+            printLine('Role: Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
+            printLine('Location: [REDACTED]', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'ls') {
+            printLine('shipped/  systems/  log.txt  notes.md  about.txt', 'term-line-path');
+            return true;
+        }
+        if (cmd === 'whoami') {
+            printLine('ralph cajipe | Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
+            return true;
+        }
+        if (cmd === 'cat about.txt') {
+            printLine('I engineer AI, Machine Learning, and full-stack Web/Mobile software with a 100% production track record. Across every company and organization I have joined, my projects never get stuck in R&D. They always ship to production and serve real-world users.', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'shipped' || cmd === 'cd shipped') {
+            openWindow('win-shipped');
+            printLine('opened ~/shipped/', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'systems' || cmd === 'cd systems') {
+            window.location.href = 'cpp-rust-projects.html';
+            return true;
+        }
+        if (cmd === 'log' || cmd === 'cat log.txt') {
+            openWindow('win-log');
+            printLine('opened log.txt', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'notes' || cmd === 'cat notes.md') {
+            openWindow('win-notes');
+            printLine('opened notes.md', 'term-line-muted');
+            return true;
+        }
+        if (cmd === 'theme dark' || cmd === 'theme kali-dark') {
+            setTheme('kali-dark');
+            return true;
+        }
+        if (cmd === 'theme light' || cmd === 'theme kali-light') {
+            setTheme('kali-light');
+            return true;
+        }
+        if (cmd === 'github') {
+            openExternal('github', 'https://github.com/ralphcajipe');
+            return true;
+        }
+        if (cmd === 'linkedin') {
+            openExternal('linkedin', 'https://www.linkedin.com/in/ralphcajipe/');
+            return true;
+        }
+        if (cmd === 'email') {
+            printLine('email: [REDACTED] (reach out via linkedin or github)', 'term-line-muted');
+            return true;
+        }
+        printLine(`zsh: command not found: ${cmd}. try "help"`, 'term-line-err');
+        return false;
+    }
+
     function runCommand(raw) {
         const trimmed = raw.trim();
-        const cmd = trimmed.toLowerCase();
-        if (!cmd) {
+        if (!trimmed) {
             return;
         }
         history.push(trimmed);
         historyIndex = history.length;
         printLine(`ralph@kali:~# ${trimmed}`, 'term-line-cmd');
 
-        if (cmd === 'help') {
-            printLine('commands: whoami, neofetch, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, clear (tab to autocomplete, ctrl+l to clear)', 'term-line-muted');
-            return;
+        const parts = trimmed.split('&&').map((part) => part.trim().toLowerCase()).filter(Boolean);
+        for (const part of parts) {
+            if (!executeSingle(part)) {
+                break;
+            }
         }
-        if (cmd === 'clear') {
-            output.textContent = '';
-            return;
-        }
-        if (cmd === 'neofetch') {
-            printLine('OS: Kali Linux  |  Shell: zsh  |  WM: GNOME/xfwm4', 'term-line-path');
-            printLine('Role: Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
-            printLine('Location: [REDACTED]', 'term-line-muted');
-            return;
-        }
-        if (cmd === 'ls') {
-            printLine('shipped/  systems/  log.txt  notes.md  about.txt', 'term-line-path');
-            return;
-        }
-        if (cmd === 'whoami' || cmd === 'cat about.txt') {
-            printLine('ralph cajipe | Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
-            return;
-        }
-        if (cmd === 'shipped' || cmd === 'cd shipped') {
-            openWindow('win-shipped');
-            printLine('opened ~/shipped/', 'term-line-muted');
-            return;
-        }
-        if (cmd === 'systems' || cmd === 'cd systems') {
-            window.location.href = 'cpp-rust-projects.html';
-            return;
-        }
-        if (cmd === 'log' || cmd === 'cat log.txt') {
-            openWindow('win-log');
-            printLine('opened log.txt', 'term-line-muted');
-            return;
-        }
-        if (cmd === 'notes' || cmd === 'cat notes.md') {
-            openWindow('win-notes');
-            printLine('opened notes.md', 'term-line-muted');
-            return;
-        }
-        if (cmd === 'theme dark' || cmd === 'theme kali-dark') {
-            setTheme('kali-dark');
-            return;
-        }
-        if (cmd === 'theme light' || cmd === 'theme kali-light') {
-            setTheme('kali-light');
-            return;
-        }
-        if (cmd === 'github') {
-            openExternal('github', 'https://github.com/ralphcajipe');
-            return;
-        }
-        if (cmd === 'linkedin') {
-            openExternal('linkedin', 'https://www.linkedin.com/in/ralphcajipe/');
-            return;
-        }
-        if (cmd === 'email') {
-            printLine('email: [REDACTED] (reach out via linkedin or github)', 'term-line-muted');
-            return;
-        }
-        printLine(`zsh: command not found: ${cmd}. try "help"`, 'term-line-err');
     }
 
     input.addEventListener('keydown', (event) => {
