@@ -434,12 +434,19 @@ export function openWindow(id) {
     if (!state) {
         return;
     }
+    const activeEl = document.activeElement;
+    if (activeEl && activeEl.id === 'terminal-input' && id !== 'win-terminal') {
+        activeEl.blur();
+    }
+    const wasHidden = !state.isOpen || state.minimized || state.el.hidden;
     if (isSingleAppShell()) {
         for (const other of windows.values()) {
-            if (other !== state && other.isOpen) {
+            if (other !== state) {
                 other.isOpen = false;
                 other.minimized = false;
                 other.el.hidden = true;
+                other.springScale.setImmediate(0.98);
+                other.springOpacity.setImmediate(0);
             }
         }
         state.springX.setImmediate(0);
@@ -447,12 +454,24 @@ export function openWindow(id) {
         clearSnapClasses(state);
         state.el.style.width = '';
         state.el.style.height = '';
+        const scroller = state.el.querySelector('.window-scroll, .terminal-body');
+        if (scroller) {
+            scroller.scrollTop = 0;
+        }
     }
     state.isOpen = true;
     state.minimized = false;
     state.el.hidden = false;
+    const maxBtn = state.el.querySelector('[data-max-window]');
+    if (maxBtn) {
+        maxBtn.setAttribute('aria-label', state.maximized ? 'Restore' : 'Maximize');
+    }
+    if (wasHidden) {
+        state.springScale.setImmediate(isSingleAppShell() ? 0.985 : 0.95);
+        state.springOpacity.setImmediate(0);
+    }
     state.springScale.to(1, { preset: physics.spatial.default });
-    state.springOpacity.to(1, { preset: physics.effects.default });
+    state.springOpacity.to(1, { preset: physics.effects.fast });
     focusWindow(state.el);
 }
 
@@ -935,6 +954,7 @@ function wireDossiers() {
                 if (imgEl && emblemTarget) {
                     const showEmblem = () => {
                         imgEl.hidden = true;
+                        imgEl.onload = null;
                         imgEl.onerror = null;
                         imgEl.removeAttribute('src');
                         const svg = tile.querySelector('svg');
@@ -946,11 +966,16 @@ function wireDossiers() {
                     };
 
                     if (imgSrc) {
+                        showEmblem();
+                        imgEl.onload = () => {
+                            if (shell.dataset.lastCode === code) {
+                                emblemTarget.hidden = true;
+                                imgEl.hidden = false;
+                            }
+                        };
                         imgEl.onerror = showEmblem;
-                        imgEl.src = imgSrc;
                         imgEl.alt = imgAlt;
-                        imgEl.hidden = false;
-                        emblemTarget.hidden = true;
+                        imgEl.src = imgSrc;
                     } else {
                         showEmblem();
                     }
