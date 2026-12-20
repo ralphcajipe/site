@@ -80,7 +80,7 @@ body {
     color: var(--kali-text);
     background-color: var(--kali-wallpaper-a);
     -webkit-font-smoothing: antialiased;
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l14 10-6.2 1.2L14 21l-3 1.2-3.2-7.8L3 18.5V2z' fill='%23101318' stroke='%23f1f5f9' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2l18 12.5-7.6 1.5L17.2 25l-3.4 1.4-3.7-9L3 22V2z' fill='%230a0c10' stroke='%23f8fafc' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5.5 6.2l9.5 6.8-4.5 1.1L12.8 20' fill='none' stroke='%2350fa7b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
 }
 
 a,
@@ -90,11 +90,11 @@ button,
 .dossier-tile,
 .panel-task,
 .workspace-pill {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l14 10-6.2 1.2L14 21l-3 1.2-3.2-7.8L3 18.5V2z' fill='%230b0d12' stroke='%2350fa7b' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='11' cy='11' r='7.5' fill='rgba(8,10,14,0.45)' stroke='%2350fa7b' stroke-width='1.6'/%3E%3Cpath d='M11 1.5v5M11 15.5v5M1.5 11h5M15.5 11h5' stroke='%2338bdf8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%2350fa7b'/%3E%3C/svg%3E") 11 11, pointer;
 }
 
 input[type="text"] {
-    cursor: text;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28' viewBox='0 0 20 28'%3E%3Cpath d='M6 3h8M10 3v22M6 25h8' stroke='%2350fa7b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 10 14, text;
 }
 
 a {
@@ -520,11 +520,90 @@ a:hover {
 }
 
 .kali-window.is-maximized {
-    width: calc(100vw - 116px);
-    height: calc(100vh - 48px);
-    max-height: calc(100vh - 48px);
-    top: 8px;
-    left: 106px;
+    width: calc(100vw - 80px);
+    height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    top: 34px;
+    left: 74px;
+    transform: none;
+}
+
+.kali-window.is-snapped-left {
+    width: calc((100vw - 86px) / 2);
+    height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    top: 34px;
+    left: 74px;
+}
+
+.kali-window.is-snapped-right {
+    width: calc((100vw - 86px) / 2);
+    height: calc(100vh - 40px);
+    max-height: calc(100vh - 40px);
+    top: 34px;
+    left: calc(74px + (100vw - 86px) / 2 + 6px);
+}
+
+.snap-preview {
+    position: fixed;
+    background: rgba(54, 123, 240, 0.16);
+    border: 1px solid rgba(102, 166, 255, 0.65);
+    border-radius: 5px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    pointer-events: none;
+    z-index: 8;
+}
+
+.snap-preview[hidden] {
+    display: none;
+}
+
+.snap-preview.is-snap-left {
+    top: 34px;
+    left: 74px;
+    width: calc((100vw - 86px) / 2);
+    height: calc(100vh - 40px);
+}
+
+.snap-preview.is-snap-right {
+    top: 34px;
+    left: calc(74px + (100vw - 86px) / 2 + 6px);
+    width: calc((100vw - 86px) / 2);
+    height: calc(100vh - 40px);
+}
+
+.snap-preview.is-snap-top {
+    top: 34px;
+    left: 74px;
+    width: calc(100vw - 80px);
+    height: calc(100vh - 40px);
+}
+
+.xfwm-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    cursor: nwse-resize;
+    z-index: 15;
+    background: linear-gradient(
+        135deg,
+        transparent 50%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(255, 255, 255, 0.18) 62%,
+        transparent 62%,
+        transparent 74%,
+        rgba(255, 255, 255, 0.28) 74%,
+        rgba(255, 255, 255, 0.28) 86%,
+        transparent 86%
+    );
+}
+
+.is-maximized .xfwm-resize-handle {
+    display: none;
 }
 
 .kali-window[hidden] {
@@ -579,36 +658,63 @@ a:hover {
 
 .xfwm-controls {
     display: flex;
-    align-items: stretch;
-    height: 100%;
+    align-items: center;
+    gap: 6px;
+    padding-right: 8px;
     flex-shrink: 0;
 }
 
 .xfwm-btn {
-    width: 32px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     border: 0;
-    background: transparent;
+    background: rgba(255, 255, 255, 0.08);
     color: var(--kali-titlebar-text);
-    font-family: "Fira Code", "DejaVu Sans Mono", "Liberation Mono", monospace;
-    font-size: 12px;
-    line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     cursor: pointer;
 }
 
+.xfwm-btn svg {
+    width: 11px;
+    height: 11px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .xfwm-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+:root[data-theme="kali-light"] .xfwm-btn {
+    background: rgba(0, 0, 0, 0.07);
 }
 
 :root[data-theme="kali-light"] .xfwm-btn:hover {
-    background: rgba(0, 0, 0, 0.08);
+    background: rgba(0, 0, 0, 0.16);
 }
 
 .xfwm-btn-close:hover {
     background: var(--kali-danger);
     color: #ffffff;
+}
+
+.xfwm-icon-restore {
+    display: none;
+}
+
+.is-maximized .xfwm-icon-max {
+    display: none;
+}
+
+.is-maximized .xfwm-icon-restore {
+    display: block;
 }
 
 .terminal-body {
@@ -1204,11 +1310,19 @@ a:hover {
 
     .kali-window,
     .kali-window-wide,
-    .kali-window.is-maximized {
+    .kali-window.is-maximized,
+    .kali-window.is-snapped-left,
+    .kali-window.is-snapped-right {
         position: static;
         width: 100%;
+        height: auto;
         max-height: none;
         transform: none !important;
+    }
+
+    .xfwm-resize-handle,
+    .snap-preview {
+        display: none !important;
     }
 
     .whoami-grid {

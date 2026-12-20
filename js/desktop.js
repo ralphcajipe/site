@@ -11,6 +11,78 @@ function isMobileViewport() {
 const TOP_BAR_HEIGHT = 28;
 const DOCK_WIDTH = 68;
 const EDGE_MARGIN = 12;
+const SNAP_EDGE_LEFT = DOCK_WIDTH + 28;
+const SNAP_EDGE_RIGHT = 28;
+const SNAP_EDGE_TOP = TOP_BAR_HEIGHT + 18;
+const MIN_WIN_WIDTH = 360;
+const MIN_WIN_HEIGHT = 240;
+
+const snapPreview = document.getElementById('snap-preview');
+
+function setSnapPreview(zone) {
+    if (!snapPreview) {
+        return;
+    }
+    snapPreview.classList.remove('is-snap-left', 'is-snap-right', 'is-snap-top');
+    if (!zone) {
+        snapPreview.hidden = true;
+        return;
+    }
+    snapPreview.classList.add(`is-snap-${zone}`);
+    snapPreview.hidden = false;
+}
+
+function detectSnapZone(clientX, clientY) {
+    if (isMobileViewport()) {
+        return null;
+    }
+    if (clientY <= SNAP_EDGE_TOP) {
+        return 'top';
+    }
+    if (clientX <= SNAP_EDGE_LEFT) {
+        return 'left';
+    }
+    if (clientX >= window.innerWidth - SNAP_EDGE_RIGHT) {
+        return 'right';
+    }
+    return null;
+}
+
+function clearSnapClasses(state) {
+    state.snap = null;
+    state.maximized = false;
+    state.el.classList.remove('is-maximized', 'is-snapped-left', 'is-snapped-right');
+    const maxBtn = state.el.querySelector('[data-max-window]');
+    if (maxBtn) {
+        maxBtn.setAttribute('aria-label', 'Maximize');
+    }
+}
+
+function applySnapState(state, zone) {
+    clearSnapClasses(state);
+    state.springX.setImmediate(0);
+    state.springY.setImmediate(0);
+    state.el.style.width = '';
+    state.el.style.height = '';
+    if (zone === 'top') {
+        state.maximized = true;
+        state.snap = 'top';
+        state.el.classList.add('is-maximized');
+        const maxBtn = state.el.querySelector('[data-max-window]');
+        if (maxBtn) {
+            maxBtn.setAttribute('aria-label', 'Restore');
+        }
+    } else if (zone === 'left') {
+        state.snap = 'left';
+        state.el.classList.add('is-snapped-left');
+    } else if (zone === 'right') {
+        state.snap = 'right';
+        state.el.classList.add('is-snapped-right');
+    }
+    state.springScale.setImmediate(0.97);
+    state.springScale.to(1, { preset: physics.spatial.default });
+    focusWindow(state.el);
+}
 
 function getBounds(el) {
     const winW = el ? el.offsetWidth : 0;
@@ -85,6 +157,9 @@ function setupWindow(el) {
         isOpen: !el.hidden,
         minimized: false,
         maximized: false,
+        snap: null,
+        customW: null,
+        customH: null,
         x: 0,
         y: 0,
         scale: 1,
@@ -126,13 +201,33 @@ function setupWindow(el) {
         let startY = 0;
         let originX = 0;
         let originY = 0;
+        let activeZone = null;
         let samples = [];
 
-        titlebar.addEventListener('pointerdown', (event) => {
-            if (event.target.closest('button') || state.maximized || isMobileViewport()) {
+        titlebar.addEventListener('dblclick', (event) => {
+            if (event.target.closest('button') || isMobileViewport()) {
                 return;
             }
+            toggleMaximizeWindow(id);
+        });
+
+        titlebar.addEventListener('pointerdown', (event) => {
+            if (event.target.closest('button') || isMobileViewport()) {
+                return;
+            }
+            if (state.maximized || state.snap) {
+                clearSnapClasses(state);
+                if (state.customW) {
+                    state.el.style.width = `${state.customW}px`;
+                }
+                if (state.customH) {
+                    state.el.style.height = `${state.customH}px`;
+                }
+                state.springX.setImmediate(0);
+                state.springY.setImmediate(0);
+            }
             dragging = true;
+            activeZone = null;
             pointerId = event.pointerId;
             startX = event.clientX;
             startY = event.clientY;
@@ -153,6 +248,8 @@ function setupWindow(el) {
             }
             const rawX = originX + (event.clientX - startX);
             const rawY = originY + (event.clientY - startY);
+            activeZone = detectSnapZone(event.clientX, event.clientY);
+            setSnapPreview(activeZone);
             const bounds = getBounds(el);
             const nextX = rubberBand(rawX, bounds.minX, bounds.maxX);
             const nextY = rubberBand(rawY, bounds.minY, bounds.maxY);
@@ -183,6 +280,13 @@ function setupWindow(el) {
                 }
             }
             pointerId = null;
+            const zone = activeZone;
+            activeZone = null;
+            setSnapPreview(null);
+            if (zone) {
+                applySnapState(state, zone);
+                return;
+            }
 
             let vx = 0;
             let vy = 0;
@@ -204,6 +308,78 @@ function setupWindow(el) {
 
         titlebar.addEventListener('pointerup', endDrag);
         titlebar.addEventListener('pointercancel', endDrag);
+    }
+
+    const resizeHandle = el.querySelector('.xfwm-resize-handle');
+    if (resizeHandle) {
+        let resizing = false;
+        let rPointerId = null;
+        let rStartX = 0;
+        let rStartY = 0;
+        let rStartW = 0;
+        let rStartH = 0;
+
+        resizeHandle.addEventListener('pointerdown', (event) => {
+            if (isMobileViewport() || state.maximized) {
+                return;
+            }
+            event.stopPropagation();
+            if (state.snap) {
+                clearSnapClasses(state);
+            }
+            resizing = true;
+            rPointerId = event.pointerId;
+            rStartX = event.clientX;
+            rStartY = event.clientY;
+            rStartW = el.offsetWidth;
+            rStartH = el.offsetHeight;
+            try {
+                resizeHandle.setPointerCapture(rPointerId);
+            } catch (err) {
+                rPointerId = null;
+            }
+            focusWindow(el);
+        });
+
+        resizeHandle.addEventListener('pointermove', (event) => {
+            if (!resizing || (rPointerId !== null && event.pointerId !== rPointerId)) {
+                return;
+            }
+            const maxW = Math.max(MIN_WIN_WIDTH, window.innerWidth - DOCK_WIDTH - EDGE_MARGIN * 2);
+            const maxH = Math.max(MIN_WIN_HEIGHT, window.innerHeight - TOP_BAR_HEIGHT - EDGE_MARGIN * 2);
+            const nextW = clamp(rStartW + (event.clientX - rStartX) * 1.15, MIN_WIN_WIDTH, maxW);
+            const nextH = clamp(rStartH + (event.clientY - rStartY) * 1.15, MIN_WIN_HEIGHT, maxH);
+            state.customW = Math.round(nextW);
+            state.customH = Math.round(nextH);
+            el.style.width = `${state.customW}px`;
+            el.style.height = `${state.customH}px`;
+        });
+
+        function endResize(event) {
+            if (!resizing) {
+                return;
+            }
+            if (rPointerId !== null && event.pointerId !== rPointerId) {
+                return;
+            }
+            resizing = false;
+            if (rPointerId !== null) {
+                try {
+                    if (resizeHandle.hasPointerCapture(rPointerId)) {
+                        resizeHandle.releasePointerCapture(rPointerId);
+                    }
+                } catch (err) {
+                    rPointerId = null;
+                }
+            }
+            rPointerId = null;
+            const bounds = getBounds(el);
+            state.springX.to(clamp(state.x, bounds.minX, bounds.maxX), { preset: physics.spatial.default });
+            state.springY.to(clamp(state.y, bounds.minY, bounds.maxY), { preset: physics.spatial.default });
+        }
+
+        resizeHandle.addEventListener('pointerup', endResize);
+        resizeHandle.addEventListener('pointercancel', endResize);
     }
 
     if (el.hidden) {
@@ -282,23 +458,37 @@ export function toggleMaximizeWindow(id) {
     if (!state || isMobileViewport()) {
         return;
     }
-    state.maximized = !state.maximized;
-    state.el.classList.toggle('is-maximized', state.maximized);
-    state.springX.to(0, { preset: physics.spatial.slow });
-    state.springY.to(0, { preset: physics.spatial.slow });
-    state.springScale.setImmediate(0.97);
-    state.springScale.to(1, { preset: physics.spatial.slow });
-    focusWindow(state.el);
+    if (state.maximized) {
+        clearSnapClasses(state);
+        if (state.customW) {
+            state.el.style.width = `${state.customW}px`;
+        }
+        if (state.customH) {
+            state.el.style.height = `${state.customH}px`;
+        }
+        state.springX.to(0, { preset: physics.spatial.slow });
+        state.springY.to(0, { preset: physics.spatial.slow });
+        state.springScale.setImmediate(0.97);
+        state.springScale.to(1, { preset: physics.spatial.slow });
+        focusWindow(state.el);
+        return;
+    }
+    applySnapState(state, 'top');
 }
 
 function clampAllWindowsOnResize() {
     const mobile = isMobileViewport();
+    setSnapPreview(null);
     for (const state of windows.values()) {
         if (mobile) {
-            state.maximized = false;
-            state.el.classList.remove('is-maximized');
+            clearSnapClasses(state);
+            state.el.style.width = '';
+            state.el.style.height = '';
             state.springX.setImmediate(0);
             state.springY.setImmediate(0);
+            continue;
+        }
+        if (state.maximized || state.snap) {
             continue;
         }
         const bounds = getBounds(state.el);
