@@ -153,6 +153,20 @@ function checkDirectoryBoundaries(rel, ext) {
   }
 }
 
+function checkPiiLeaks(rel, content) {
+  const regex = /(ralphcajipe@gmail\.com|Manila|Philippines|Makati|Quezon City|Pasig|Asia\/Manila|\bPHT\b)/gi;
+  let match;
+  while ((match = regex.exec(content)) !== null) {
+    report(
+      'no-pii-leak',
+      rel,
+      lineOf(content, match.index),
+      `Sensitive location or email token "${match[0]}" found in public source.`,
+      'Remove or redact personal location, timezone, and email strings from public files.'
+    );
+  }
+}
+
 function checkCssEasing(rel, content) {
   const regex = /\b(ease-in-out|ease-in|ease-out|ease|cubic-bezier\s*\()/gi;
   let match;
@@ -399,6 +413,9 @@ for (const fullPath of files) {
     checkNoComments(rel, content, ext);
     if (rel !== 'scripts/check.mjs') {
       checkDevServerUrls(rel, content);
+      if (ext === '.html' || ext === '.css' || ext === '.js') {
+        checkPiiLeaks(rel, content);
+      }
     }
     if (ext === '.css') {
       checkCssEasing(rel, content);

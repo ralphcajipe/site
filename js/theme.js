@@ -53,12 +53,10 @@
         });
     }
 
-    function formatFallbackPht(now) {
-        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-        const pht = new Date(utcMs + 8 * 3600000);
-        const h = String(pht.getHours()).padStart(2, '0');
-        const m = String(pht.getMinutes()).padStart(2, '0');
-        return `${h}:${m} PHT`;
+    function formatFallbackUtc(now) {
+        const h = String(now.getUTCHours()).padStart(2, '0');
+        const m = String(now.getUTCMinutes()).padStart(2, '0');
+        return `${h}:${m} UTC`;
     }
 
     function updateClock() {
@@ -67,15 +65,15 @@
         }
         const now = new Date();
         try {
-            const formatter = new Intl.DateTimeFormat('en-PH', {
-                timeZone: 'Asia/Manila',
+            const formatter = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'UTC',
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false,
             });
-            clockEl.textContent = `${formatter.format(now)} PHT`;
+            clockEl.textContent = `${formatter.format(now)} UTC`;
         } catch (err) {
-            clockEl.textContent = formatFallbackPht(now);
+            clockEl.textContent = formatFallbackUtc(now);
         }
     }
 

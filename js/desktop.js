@@ -373,7 +373,7 @@ function wireTerminal() {
         printLine(`ralph@kali:~# ${raw.trim()}`, 'term-line-cmd');
 
         if (cmd === 'help') {
-            printLine('commands: whoami, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, email, clear', 'term-line-muted');
+            printLine('commands: whoami, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, clear', 'term-line-muted');
             return;
         }
         if (cmd === 'clear') {
@@ -385,7 +385,7 @@ function wireTerminal() {
             return;
         }
         if (cmd === 'whoami' || cmd === 'cat about.txt') {
-            printLine('ralph cajipe - full-stack AI/ML, web & mobile engineer. 100% production track record.', 'term-line-ok');
+            printLine('ralph cajipe | Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
             return;
         }
         if (cmd === 'shipped' || cmd === 'cd shipped') {
@@ -424,7 +424,7 @@ function wireTerminal() {
             return;
         }
         if (cmd === 'email') {
-            openExternal('email', 'mailto:ralphcajipe@gmail.com');
+            printLine('email: [REDACTED] (reach out via linkedin or github)', 'term-line-muted');
             return;
         }
         printLine(`zsh: command not found: ${cmd}. try "help"`, 'term-line-err');
