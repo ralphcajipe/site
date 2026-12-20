@@ -14,9 +14,9 @@
                 return saved;
             }
         } catch (err) {
-            return 'kali-dark';
+            return 'kali-light';
         }
-        return 'kali-dark';
+        return 'kali-light';
     }
 
     function syncThemeButtons(activeTheme) {
@@ -26,7 +26,7 @@
     }
 
     function applyTheme(theme, persist) {
-        const next = THEMES.includes(theme) ? theme : 'kali-dark';
+        const next = THEMES.includes(theme) ? theme : 'kali-light';
         root.setAttribute('data-theme', next);
         syncThemeButtons(next);
         if (persist) {
