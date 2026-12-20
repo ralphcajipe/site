@@ -4,9 +4,29 @@ const windows = new Map();
 let zCounter = 20;
 let activeWindowId = null;
 
-function isMobileViewport() {
-    return window.innerWidth <= 820;
+function getShellMode() {
+    if (window.innerWidth <= 640) {
+        return 'mobile';
+    }
+    if (window.innerWidth <= 1024) {
+        return 'tablet';
+    }
+    return 'desktop';
 }
+
+function isSingleAppShell() {
+    return getShellMode() !== 'desktop';
+}
+
+function syncShellAttribute() {
+    document.documentElement.setAttribute('data-shell', getShellMode());
+}
+
+function isMobileViewport() {
+    return isSingleAppShell();
+}
+
+syncShellAttribute();
 
 const TOP_BAR_HEIGHT = 28;
 const DOCK_WIDTH = 68;
@@ -139,6 +159,22 @@ function updatePanelTabs() {
         pill.classList.toggle('is-open', visible);
         pill.classList.toggle('is-focused', visible && entry.el.classList.contains('is-focused'));
     }
+
+    document.querySelectorAll('[data-dock-window]').forEach((item) => {
+        const id = item.getAttribute('data-dock-window');
+        const isCurrent = id === activeWindowId;
+        item.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+            item.setAttribute('aria-current', 'page');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+    });
+
+    document.querySelectorAll('.desktop-icon[data-open-window]').forEach((icon) => {
+        const id = icon.getAttribute('data-open-window');
+        icon.classList.toggle('is-active', id === activeWindowId);
+    });
 }
 
 function restoreFocusAfterClose(closedId) {
@@ -398,6 +434,20 @@ export function openWindow(id) {
     if (!state) {
         return;
     }
+    if (isSingleAppShell()) {
+        for (const other of windows.values()) {
+            if (other !== state && other.isOpen) {
+                other.isOpen = false;
+                other.minimized = false;
+                other.el.hidden = true;
+            }
+        }
+        state.springX.setImmediate(0);
+        state.springY.setImmediate(0);
+        clearSnapClasses(state);
+        state.el.style.width = '';
+        state.el.style.height = '';
+    }
     state.isOpen = true;
     state.minimized = false;
     state.el.hidden = false;
@@ -477,15 +527,20 @@ export function toggleMaximizeWindow(id) {
 }
 
 function clampAllWindowsOnResize() {
-    const mobile = isMobileViewport();
+    syncShellAttribute();
+    const singleApp = isSingleAppShell();
     setSnapPreview(null);
     for (const state of windows.values()) {
-        if (mobile) {
+        if (singleApp) {
             clearSnapClasses(state);
             state.el.style.width = '';
             state.el.style.height = '';
             state.springX.setImmediate(0);
             state.springY.setImmediate(0);
+            if (activeWindowId && state.el.id !== activeWindowId) {
+                state.isOpen = false;
+                state.el.hidden = true;
+            }
             continue;
         }
         if (state.maximized || state.snap) {
@@ -958,5 +1013,6 @@ wireDossiers();
 wireTactileGroup('.desktop-icon');
 wireTactileGroup('.panel-task');
 wireTactileGroup('.dossier-tile');
+wireTactileGroup('.mobile-dock-item');
 wireTerminal();
 updatePanelTabs();

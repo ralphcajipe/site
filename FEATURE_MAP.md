@@ -13,7 +13,11 @@ Shared vocabulary for humans and AI agents describing `https://ralphcajipe.githu
 ## Interactive Flows & Guardrails
 
 - **Classified Dossier Folders (`shipped/` & `systems/`)**: Minimal pitch-black monochrome SVG emblem folder grid inspired by the *Batman v Superman* LexCorp folder interface. Clicking any folder morphs smoothly (via `js/physics.js`) into an inline dossier viewer showing the **full uncropped image**, `FILE_ID`, `STATUS`, tags, 1-line brief, and verified link. `Escape` steps back to the grid before closing the window.
-- **Window Physics, Snap & Resize (`js/desktop.js` + `js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator (zero CSS `ease`/`cubic-bezier` via `no-fixed-easing`). Supports bottom-right corner resizing (clamped to safe min/viewport bounds), drag-to-edge snapping (`left` half, `right` half, `top` maximize) with live translucent snap preview, double-click title bar maximize/restore, auto-unsnap on drag, circular Kali-Dark SVG `min`/`max-restore`/`close` controls, and a bold `28x28` Kali SVG cursor (`body`, reticle hover, glowing terminal beam).
+- **3-Tier Adaptive OS Shell (`data-shell="mobile|tablet|desktop"`)**:
+  - **Phone (`<= 640px`)**: `100dvh` single-app shell with fixed bottom thumb dock (`safe-area-inset-bottom`), 2-column dossiers, `16px` iOS-safe input, zero desktop `_ □ ×` / drag / resize chrome.
+  - **Tablet (`641px - 1024px`)**: `100dvh` single-app full-stage pane with `74px` left touch rail (`>= 48px` targets), 3-column dossiers, zero cramped floating drag/resize.
+  - **Desktop (`>= 1025px` to 4K)**: Full multi-window drag, rubber-band bounds, left/right/top edge snapping, corner resize, and Kali controls.
+- **Window Physics, Snap & Resize (`js/desktop.js` + `js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator (zero CSS `ease`/`cubic-bezier` via `no-fixed-easing`).
 - **Interactive `QTerminal`**: Supports chained `&&` commands, `Tab` autocomplete, `ArrowUp`/`ArrowDown` history, `Ctrl+L` clear, `neofetch`, `whoami`, `cat about.txt`, `ls`, `shipped`, `systems`, `log`, `notes`, `theme dark|light`, `github`, `linkedin`, `email` (`[REDACTED]`), and `clear`.
 - **Privacy**: `UTC` clock (no timezone leak), location and email `[REDACTED]`, enforced by `no-pii-leak` in `scripts/check.mjs`.
 
