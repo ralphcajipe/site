@@ -1,12 +1,11 @@
 (function () {
-    const STORAGE_KEY = 'xp-theme';
-    const THEMES = ['silver', 'royale', 'olive', 'zune', 'noir'];
+    const STORAGE_KEY = 'kali-theme';
+    const THEMES = ['kali-dark', 'kali-light'];
     const root = document.documentElement;
     const themeButtons = document.querySelectorAll('[data-theme-choice]');
-    const logoffBtn = document.getElementById('logoff-toggle');
     const clockEl = document.getElementById('tray-clock');
-    const startBtn = document.getElementById('start-trigger');
-    const startMenu = document.getElementById('start-menu');
+    const menuBtn = document.getElementById('apps-trigger');
+    const appMenu = document.getElementById('app-menu');
 
     function preferredTheme() {
         try {
@@ -15,16 +14,13 @@
                 return saved;
             }
         } catch (err) {
-            return 'silver';
+            return 'kali-dark';
         }
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            return 'zune';
-        }
-        return 'silver';
+        return 'kali-dark';
     }
 
     function applyTheme(theme, persist) {
-        const next = THEMES.includes(theme) ? theme : 'silver';
+        const next = THEMES.includes(theme) ? theme : 'kali-dark';
         root.setAttribute('data-theme', next);
         for (const btn of themeButtons) {
             btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === next));
@@ -46,14 +42,6 @@
         });
     }
 
-    if (logoffBtn) {
-        logoffBtn.addEventListener('click', function () {
-            const current = root.getAttribute('data-theme');
-            const isDark = current === 'zune' || current === 'noir';
-            applyTheme(isDark ? 'silver' : 'zune', true);
-        });
-    }
-
     function updateClock() {
         if (!clockEl) {
             return;
@@ -61,39 +49,39 @@
         const now = new Date();
         const formatter = new Intl.DateTimeFormat('en-PH', {
             timeZone: 'Asia/Manila',
-            hour: 'numeric',
+            hour: '2-digit',
             minute: '2-digit',
-            hour12: true,
+            hour12: false,
         });
-        clockEl.textContent = formatter.format(now);
+        clockEl.textContent = formatter.format(now) + ' PHT';
     }
 
     updateClock();
     window.setInterval(updateClock, 30000);
 
-    if (startBtn && startMenu) {
+    if (menuBtn && appMenu) {
         const supportsInvoker = 'commandForElement' in HTMLButtonElement.prototype;
         if (!supportsInvoker) {
-            startBtn.addEventListener('click', function () {
-                const isOpen = startMenu.matches(':popover-open') || startMenu.classList.contains(':popover-open');
-                if (typeof startMenu.togglePopover === 'function') {
-                    startMenu.togglePopover();
+            menuBtn.addEventListener('click', function () {
+                const isOpen = appMenu.matches(':popover-open') || appMenu.classList.contains(':popover-open');
+                if (typeof appMenu.togglePopover === 'function') {
+                    appMenu.togglePopover();
                 } else {
-                    startMenu.classList.toggle(':popover-open', !isOpen);
+                    appMenu.classList.toggle(':popover-open', !isOpen);
                 }
-                startBtn.setAttribute('aria-expanded', String(!isOpen));
+                menuBtn.setAttribute('aria-expanded', String(!isOpen));
             });
         }
 
-        startMenu.addEventListener('click', function (event) {
+        appMenu.addEventListener('click', function (event) {
             const link = event.target.closest('a[href^="#"]');
             if (link) {
-                if (typeof startMenu.hidePopover === 'function') {
-                    startMenu.hidePopover();
+                if (typeof appMenu.hidePopover === 'function') {
+                    appMenu.hidePopover();
                 } else {
-                    startMenu.classList.remove(':popover-open');
+                    appMenu.classList.remove(':popover-open');
                 }
-                startBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.setAttribute('aria-expanded', 'false');
             }
         });
     }

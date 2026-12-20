@@ -1,29 +1,29 @@
 # Feature Map
 
-Shared vocabulary for humans and AI agents describing what exists in `https://ralphcajipe.github.io/site/` (Workstation XP shell) and how to prove it works.
+Shared vocabulary for humans and AI agents describing `https://ralphcajipe.github.io/site/` (Kali Linux Xfce desktop interface) and how to prove it works.
 
 ## Pages
 
-| Page | Path | XP Metaphor & Purpose |
+| Page | Path | Kali Desktop Metaphor |
 | :--- | :--- | :--- |
-| Home | `index.html` | `System Properties (ralph.sys)`, `Event Viewer` career log, `C:\Projects\Useful\` Explorer with Common Tasks pane, `writing.txt` Notepad, Research Publication Viewer |
-| C++ & Rust Projects | `cpp-rust-projects.html` | `C:\Projects\Systems\` Explorer sub-window with `Back` / `Up` toolbar navigation, Common Tasks pane, `#ffffe1` notification balloon, and 5 project cards |
+| Home (`1: home`) | `index.html` | `QTerminal` (`whoami && cat about.txt`), `journalctl --unit=career.service`, `Thunar` (`~/projects/featured`), `ls ~/certifications`, `writing.md` (Mousepad), `research_2023.pdf` (Atril) |
+| Systems (`2: systems`) | `cpp-rust-projects.html` | `Thunar` (`~/projects/systems`) with `Back` / `Up` toolbar navigation and 5 systems & AI project cards |
 
 ## User Flows & Expected States
 
-- **System Properties (`index.html#system-properties`)**: Profile picture, name, tagline, stack specs, LinkedIn/GitHub/Email buttons (`rel="noopener noreferrer"`), and button to open `C:\Projects\Systems\`.
-- **Event Viewer (`index.html#event-viewer`)**: Chronological 2018-Present log with DOST-ASTI Project ROAMER photo gallery and readable text across all 5 themes.
-- **Useful Projects Explorer (`index.html#explorer-projects`)**: Left Common Tasks pane (`Project Tasks`, `Other Places`, `Details`) + 6 `.project-card` entries.
-- **Notepad & Research (`index.html#notepad-writing`, `#research-help`)**: Dual XP windows for Medium links and the 2023 ResearchGate publication.
-- **Taskbar & Start Menu (both pages)**: Fixed bottom taskbar with `start` button opening a two-column native popover (`commandfor="start-menu" command="toggle-popover"`), quick window pills, and live `PHT` (`Asia/Manila`) clock.
-- **Display Properties Theme Switcher**: Start menu buttons switch between 5 authentic XP visual styles (`silver`, `royale`, `olive`, `zune`, `noir`), persist in `localStorage`, and update `aria-pressed`. `Log Off (Day/Night)` toggles `silver` vs `zune`. Default follows `prefers-color-scheme`.
+- **Top `xfce4-panel` (both pages)**: Fixed top bar with `Applications` popover menu (`commandfor="app-menu" command="toggle-popover"`), workspace switcher (`1: home`, `2: systems`), section jump links, `eth0: up`, and live `PHT` (`Asia/Manila`) 24-hour clock.
+- **Theme Switcher (`Kali-Dark` / `Kali-Light`)**: Inside `Applications` menu; defaults to `Kali-Dark`, persists in `localStorage`, updates `aria-pressed`.
+- **QTerminal (`index.html#terminal-whoami`)**: Monochrome portrait (`images/profile-bw.png`), two-line Kali Zsh prompt, verbatim About statement, role/stack/location specs, and external links.
+- **Career Log (`index.html#experience-log`)**: All 7 verified LinkedIn roles (`MoreInLaw`, `Paynamics`, `DOST-ASTI` + ROAMER gallery, `Invisible Hand Inc.`, `GDSC FEU Tech`, `Omdena`, `AIA Philippines`) plus 2 degrees (`FEU Tech`, `WUP`).
+- **Thunar Featured Projects (`index.html#thunar-projects`)**: Places sidebar + 7 project cards (including `Ginhawa AI`).
+- **Certifications (`index.html#certifications`)**: 10 verified credentials linked directly to certificate URLs.
+- **Mousepad & Atril (`index.html#writing-research`)**: Dual windows for Medium writing and 2023 ResearchGate paper.
 
 ## Proof That a Change Works
 
 1. `node scripts/check.mjs` exits `0`.
 2. `node scripts/verify-server.mjs --smoke` exits `0` (all pages and local assets return HTTP `200` with expected MIME types).
-3. In a browser against `node scripts/verify-server.mjs`:
+3. Browser check against `node scripts/verify-server.mjs`:
    - Zero console errors and zero 404 network requests.
-   - Start Menu opens/closes cleanly via click, Escape, and outside click; theme switcher updates colors across every window.
-   - Live `PHT` clock displays current Manila time.
-   - Desktop (`1440x900`) and mobile (`390x844`) layouts render with zero horizontal overflow.
+   - `Applications` menu opens/closes cleanly via click, Escape, and outside click.
+   - Both `Kali-Dark` and `Kali-Light` render legibly on desktop (`1440x900`) and mobile (`390x844`).

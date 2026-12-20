@@ -1,56 +1,107 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="silver">
+<html lang="en" data-theme="kali-dark">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>C++ &amp; Rust Projects - Ralph Cajipe</title>
+    <title>~/projects/systems | Ralph Cajipe</title>
     <link rel="icon" href="images/2by2.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/site.css">
     <script src="js/theme.js" defer></script>
 </head>
 
 <body id="body">
+    <nav class="xfce-panel" aria-label="Kali Xfce top panel">
+        <button id="apps-trigger" class="panel-btn panel-apps-btn" type="button" commandfor="app-menu" command="toggle-popover" aria-expanded="false" aria-controls="app-menu">
+            <span class="kali-mark" aria-hidden="true">K</span>
+            <span>Applications</span>
+        </button>
+
+        <div id="app-menu" popover="auto" aria-label="Applications menu">
+            <div class="app-menu-header">
+                <img src="images/profile-bw.png" alt="Ralph Cajipe">
+                <div>
+                    <strong>Ralph Cajipe</strong>
+                    <span>ralph@kali:~/projects/systems</span>
+                </div>
+            </div>
+            <div class="app-menu-body">
+                <p class="app-menu-label">01 - Desktop</p>
+                <a href="index.html" class="app-menu-item"><span>QTerminal (whoami)</span><span>~</span></a>
+                <a href="index.html#experience-log" class="app-menu-item"><span>journalctl --career</span><span>log</span></a>
+                <a href="index.html#thunar-projects" class="app-menu-item"><span>Thunar - Featured</span><span>dir</span></a>
+                <a href="cpp-rust-projects.html" class="app-menu-item"><span>Thunar - Systems</span><span>ws2</span></a>
+                <a href="index.html#certifications" class="app-menu-item"><span>Certifications</span><span>10</span></a>
+
+                <p class="app-menu-label">02 - Appearance</p>
+                <button type="button" class="app-menu-item" data-theme-choice="kali-dark" aria-pressed="true"><span>Kali-Dark</span><span>default</span></button>
+                <button type="button" class="app-menu-item" data-theme-choice="kali-light" aria-pressed="false"><span>Kali-Light</span><span>light</span></button>
+
+                <p class="app-menu-label">03 - External</p>
+                <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>GitHub</span><span>-&gt;</span></a>
+                <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>LinkedIn</span><span>-&gt;</span></a>
+                <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>Email</span><span>-&gt;</span></a>
+            </div>
+        </div>
+
+        <div class="panel-workspaces">
+            <a href="index.html" class="workspace-pill">1: home</a>
+            <a href="cpp-rust-projects.html" class="workspace-pill workspace-pill-active">2: systems</a>
+        </div>
+
+        <div class="panel-tasks">
+            <a href="index.html" class="panel-task">QTerminal</a>
+            <a href="index.html#experience-log" class="panel-task">journalctl</a>
+            <a href="index.html#thunar-projects" class="panel-task">~/projects</a>
+            <a href="cpp-rust-projects.html" class="panel-task">~/systems</a>
+        </div>
+
+        <div class="panel-tray" title="Network status and Philippine Standard Time">
+            <span class="tray-net">eth0: up</span>
+            <span id="tray-clock">--:-- PHT</span>
+        </div>
+    </nav>
+
     <main class="desktop-shell">
-        <section class="xp-window" aria-labelledby="title-systems">
-            <div class="xp-titlebar">
-                <div class="xp-titlebar-left">
-                    <span class="xp-title-badge" aria-hidden="true">EX</span>
-                    <h1 id="title-systems">C:\Projects\Systems - Windows Explorer</h1>
+        <section class="kali-window" aria-labelledby="title-systems">
+            <div class="xfwm-titlebar">
+                <div class="xfwm-title-left">
+                    <span class="xfwm-icon" aria-hidden="true">/</span>
+                    <h1 id="title-systems">~/projects/systems - Thunar</h1>
                 </div>
-                <div class="xp-window-controls" aria-hidden="true">
-                    <span class="xp-ctrl">_</span>
-                    <span class="xp-ctrl">□</span>
-                    <span class="xp-ctrl xp-ctrl-close">X</span>
+                <div class="xfwm-controls" aria-hidden="true">
+                    <span class="xfwm-dot xfwm-dot-min"></span>
+                    <span class="xfwm-dot xfwm-dot-max"></span>
+                    <span class="xfwm-dot xfwm-dot-close"></span>
                 </div>
             </div>
-            <div class="xp-toolbar">
-                <a href="index.html" class="xp-btn">← Back</a>
-                <a href="index.html#explorer-projects" class="xp-btn">Up</a>
-                <div class="xp-address">Address: C:\Projects\Systems\</div>
+            <div class="thunar-toolbar">
+                <a href="index.html" class="kali-btn">&lt;- Back</a>
+                <a href="index.html#thunar-projects" class="kali-btn">Up</a>
+                <div class="thunar-path">/home/ralph/projects/systems</div>
             </div>
-            <div class="explorer-layout">
-                <aside class="task-pane" aria-label="Explorer common tasks">
-                    <div class="task-box">
-                        <h2 class="task-box-title">Other Places</h2>
-                        <div class="task-box-body">
-                            <a href="index.html">ralph.sys (Home)</a>
-                            <a href="index.html#explorer-projects">Useful Projects</a>
-                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <div class="thunar-layout">
+                <aside class="thunar-sidebar" aria-label="Thunar places">
+                    <div>
+                        <p class="sidebar-group-title">Places</p>
+                        <div class="sidebar-links">
+                            <a href="index.html">Home (~)</a>
+                            <a href="index.html#experience-log">career.log</a>
+                            <a href="index.html#thunar-projects">featured/</a>
+                            <a href="cpp-rust-projects.html" class="active">systems/</a>
+                            <a href="index.html#certifications">certs/</a>
+                            <a href="index.html#writing-research">writing.md</a>
                         </div>
                     </div>
-                    <div class="task-box">
-                        <h2 class="task-box-title">Details</h2>
-                        <div class="task-box-body">
-                            <span>5 systems &amp; AI builds</span>
-                            <span>C++, Rust, Node.js, Python</span>
+                    <div>
+                        <p class="sidebar-group-title">Network</p>
+                        <div class="sidebar-links">
+                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer">github.com</a>
+                            <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer">linkedin.com</a>
                         </div>
-                    </div>
-                    <div class="xp-balloon">
-                        Open the <strong>start</strong> menu below to switch between Luna Silver, Royale, Olive Green, Zune, and Royale Noir.
                     </div>
                 </aside>
-                <div class="explorer-main">
+                <div class="thunar-main">
                     <div class="projects-grid">
                         <article class="project-card">
                             <div class="card-img card-img-banner card-banner-slate">
@@ -66,9 +117,9 @@
                                         <span>C++</span>
                                     </div>
                                 </div>
-                                <p class="card-desc">This is Redact, a prototype for high-performance redaction, ideal for legal teams, compliance departments, and any organization handling sensitive document processing. Optimized string manipulation and streaming I/O for near-zero memory overhead.</p>
+                                <p class="card-desc">High-performance redaction prototype built in C++ with optimized string manipulation and streaming I/O for near-zero memory overhead on sensitive document sets.</p>
                                 <div class="badge-link-row">
-                                    <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> View on GitHub</a>
+                                    <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> github</a>
                                 </div>
                             </div>
                         </article>
@@ -87,9 +138,9 @@
                                         <span>Rust</span>
                                     </div>
                                 </div>
-                                <p class="card-desc">Security-focused engine for Redact leveraging Rust's ownership model for memory safety and digital hashing to provide a tamper-proof digital fingerprint for sensitive documents.</p>
+                                <p class="card-desc">Memory-safe security engine leveraging Rust's ownership model and digital hashing to produce tamper-proof fingerprints for sensitive documents.</p>
                                 <div class="badge-link-row">
-                                    <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> View on GitHub</a>
+                                    <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> github</a>
                                 </div>
                             </div>
                         </article>
@@ -108,6 +159,10 @@
                                         <span>Node.js</span>
                                     </div>
                                     <div class="language-badge">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/javascript.svg" alt="JavaScript logo">
+                                        <span>JS</span>
+                                    </div>
+                                    <div class="language-badge">
                                         <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/html5.svg" alt="HTML logo">
                                         <span>HTML</span>
                                     </div>
@@ -115,15 +170,11 @@
                                         <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/css3.svg" alt="CSS logo">
                                         <span>CSS</span>
                                     </div>
-                                    <div class="language-badge">
-                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/javascript.svg" alt="JavaScript logo">
-                                        <span>JavaScript</span>
-                                    </div>
                                 </div>
-                                <p class="card-desc">Back-end and front-end software engineering in the Node.js ecosystem and integration tasks for one of the Philippines' most trusted payment platforms.</p>
+                                <p class="card-desc">Production back-end and front-end software engineering and integration tasks for one of the Philippines' most trusted payment platforms.</p>
                                 <div class="badge-link-row">
-                                    <a href="https://ptidashboard.paynamics.net/" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> View Dashboard</a>
-                                    <a href="https://paynamics.com/" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> Visit Paynamics</a>
+                                    <a href="https://ptidashboard.paynamics.net/" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> dashboard</a>
+                                    <a href="https://paynamics.com/" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> paynamics</a>
                                 </div>
                             </div>
                         </article>
@@ -155,10 +206,10 @@
                                         <span>AI/ML</span>
                                     </div>
                                 </div>
-                                <p class="card-desc">AI Intern at DOST-ASTI contributing to Project ROAMER, a smart robot for banana plant disease detection combining C++, Python, neural network training, and supercomputer deployment.</p>
+                                <p class="card-desc">Smart robot for banana plant disease detection combining C++, Python, neural network training, and supercomputer deployment at DOST-ASTI.</p>
                                 <div class="badge-link-row">
-                                    <a href="https://youtu.be/nD-Ttj9jy5c?si=DpF739IMd5Xr4sic" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> GMA News</a>
-                                    <a href="https://youtu.be/p4d40gD3Meg?si=x03peuy8QNcHwt5H" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> DOST TV</a>
+                                    <a href="https://youtu.be/nD-Ttj9jy5c?si=DpF739IMd5Xr4sic" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> gma news</a>
+                                    <a href="https://youtu.be/p4d40gD3Meg?si=x03peuy8QNcHwt5H" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> dost tv</a>
                                 </div>
                             </div>
                         </article>
@@ -187,72 +238,20 @@
                                 </div>
                                 <p class="card-desc">Award-winning AI thesis combining 5-stage AI models for transcription, summarization, and NLP-driven video querying, deployed via Docker and AWS.</p>
                                 <div class="badge-link-row">
-                                    <a href="https://cs-expo-2023.vercel.app/projects/S.T.A.R.K." target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> View Live</a>
-                                    <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="xp-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> GitHub</a>
+                                    <a href="https://cs-expo-2023.vercel.app/projects/S.T.A.R.K." target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> live</a>
+                                    <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="kali-btn"><img src="images/pointer.svg" alt="Link pointer" class="pointer-icon"> github</a>
                                 </div>
                             </div>
                         </article>
                     </div>
                 </div>
             </div>
-            <div class="xp-statusbar">
-                <span>5 objects</span>
-                <span>C:\Projects\Systems\</span>
+            <div class="window-status">
+                <span>5 items</span>
+                <span>/home/ralph/projects/systems</span>
             </div>
         </section>
     </main>
-
-    <nav class="xp-taskbar" aria-label="Windows XP taskbar">
-        <button id="start-trigger" class="start-btn" type="button" commandfor="start-menu" command="toggle-popover" aria-expanded="false" aria-controls="start-menu">
-            <span class="start-btn-flag" aria-hidden="true">XP</span>
-            <span>start</span>
-        </button>
-
-        <div id="start-menu" popover="auto" aria-label="Start menu">
-            <div class="start-header">
-                <img src="images/ralfumi.jpg" alt="Ralph Cajipe">
-                <strong>Ralph Cajipe</strong>
-            </div>
-            <div class="start-columns">
-                <div class="start-col-left">
-                    <p class="start-section-label">Places</p>
-                    <a href="index.html" class="start-item">System Properties</a>
-                    <a href="index.html#event-viewer" class="start-item">Event Viewer</a>
-                    <a href="index.html#explorer-projects" class="start-item">Useful Projects</a>
-                    <a href="cpp-rust-projects.html" class="start-item">C++ &amp; Rust Folder</a>
-                    <a href="index.html#notepad-writing" class="start-item">writing.txt</a>
-                    <a href="index.html#research-help" class="start-item">Research Paper</a>
-                </div>
-                <div class="start-col-right">
-                    <p class="start-section-label">Display Properties</p>
-                    <button type="button" class="start-item" data-theme-choice="silver" aria-pressed="true">Luna Silver</button>
-                    <button type="button" class="start-item" data-theme-choice="royale" aria-pressed="false">Royale (2004)</button>
-                    <button type="button" class="start-item" data-theme-choice="olive" aria-pressed="false">Olive Green</button>
-                    <button type="button" class="start-item" data-theme-choice="zune" aria-pressed="false">Zune (2006)</button>
-                    <button type="button" class="start-item" data-theme-choice="noir" aria-pressed="false">Royale Noir</button>
-                    <p class="start-section-label">External</p>
-                    <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="start-item">GitHub</a>
-                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="start-item">LinkedIn</a>
-                    <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="start-item">Email</a>
-                </div>
-            </div>
-            <div class="start-footer">
-                <button type="button" id="logoff-toggle" class="xp-btn">Log Off (Day/Night)</button>
-            </div>
-        </div>
-
-        <div class="taskbar-tasks">
-            <a href="index.html" class="task-pill">ralph.sys</a>
-            <a href="index.html#event-viewer" class="task-pill">Event Viewer</a>
-            <a href="index.html#explorer-projects" class="task-pill">C:\Projects</a>
-            <a href="cpp-rust-projects.html" class="task-pill task-pill-active">Systems</a>
-        </div>
-
-        <div class="taskbar-tray" title="Philippine Standard Time (Asia/Manila)">
-            <span class="tray-tag">PHT</span>
-            <span id="tray-clock">--:--</span>
-        </div>
-    </nav>
 </body>
 
 </html>

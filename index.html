@@ -1,186 +1,324 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="silver">
+<html lang="en" data-theme="kali-dark">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ralph Cajipe - Workstation XP</title>
+    <title>ralph@kali:~ | Ralph Cajipe</title>
     <link rel="icon" href="images/2by2.ico" type="image/x-icon">
     <link rel="stylesheet" href="styles/site.css">
     <script src="js/theme.js" defer></script>
 </head>
 
 <body id="body">
-    <main class="desktop-shell">
-        <section class="xp-window" id="system-properties" aria-labelledby="title-system">
-            <div class="xp-titlebar">
-                <div class="xp-titlebar-left">
-                    <span class="xp-title-badge" aria-hidden="true">PC</span>
-                    <h1 id="title-system">System Properties - ralph.sys</h1>
-                </div>
-                <div class="xp-window-controls" aria-hidden="true">
-                    <span class="xp-ctrl">_</span>
-                    <span class="xp-ctrl">□</span>
-                    <span class="xp-ctrl xp-ctrl-close">X</span>
+    <nav class="xfce-panel" aria-label="Kali Xfce top panel">
+        <button id="apps-trigger" class="panel-btn panel-apps-btn" type="button" commandfor="app-menu" command="toggle-popover" aria-expanded="false" aria-controls="app-menu">
+            <span class="kali-mark" aria-hidden="true">K</span>
+            <span>Applications</span>
+        </button>
+
+        <div id="app-menu" popover="auto" aria-label="Applications menu">
+            <div class="app-menu-header">
+                <img src="images/profile-bw.png" alt="Ralph Cajipe">
+                <div>
+                    <strong>Ralph Cajipe</strong>
+                    <span>ralph@kali:~</span>
                 </div>
             </div>
-            <div class="xp-body">
-                <div class="sys-props">
-                    <div class="avatar-frame">
-                        <img src="images/ralfumi.jpg" alt="Ralph Cajipe profile picture">
+            <div class="app-menu-body">
+                <p class="app-menu-label">01 - Desktop</p>
+                <a href="#terminal-whoami" class="app-menu-item"><span>QTerminal (whoami)</span><span>~</span></a>
+                <a href="#experience-log" class="app-menu-item"><span>journalctl --career</span><span>log</span></a>
+                <a href="#thunar-projects" class="app-menu-item"><span>Thunar - Featured</span><span>dir</span></a>
+                <a href="cpp-rust-projects.html" class="app-menu-item"><span>Thunar - Systems</span><span>ws2</span></a>
+                <a href="#certifications" class="app-menu-item"><span>Certifications</span><span>10</span></a>
+                <a href="#writing-research" class="app-menu-item"><span>writing.md &amp; Research</span><span>doc</span></a>
+
+                <p class="app-menu-label">02 - Appearance</p>
+                <button type="button" class="app-menu-item" data-theme-choice="kali-dark" aria-pressed="true"><span>Kali-Dark</span><span>default</span></button>
+                <button type="button" class="app-menu-item" data-theme-choice="kali-light" aria-pressed="false"><span>Kali-Light</span><span>light</span></button>
+
+                <p class="app-menu-label">03 - External</p>
+                <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>GitHub</span><span>-&gt;</span></a>
+                <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>LinkedIn</span><span>-&gt;</span></a>
+                <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="app-menu-item"><span>Email</span><span>-&gt;</span></a>
+            </div>
+        </div>
+
+        <div class="panel-workspaces">
+            <a href="index.html" class="workspace-pill workspace-pill-active">1: home</a>
+            <a href="cpp-rust-projects.html" class="workspace-pill">2: systems</a>
+        </div>
+
+        <div class="panel-tasks">
+            <a href="#terminal-whoami" class="panel-task">QTerminal</a>
+            <a href="#experience-log" class="panel-task">journalctl</a>
+            <a href="#thunar-projects" class="panel-task">~/projects</a>
+            <a href="#certifications" class="panel-task">~/certs</a>
+            <a href="#writing-research" class="panel-task">writing.md</a>
+        </div>
+
+        <div class="panel-tray" title="Network status and Philippine Standard Time">
+            <span class="tray-net">eth0: up</span>
+            <span id="tray-clock">--:-- PHT</span>
+        </div>
+    </nav>
+
+    <main class="desktop-shell">
+        <section class="kali-window" id="terminal-whoami" aria-labelledby="title-whoami">
+            <div class="xfwm-titlebar">
+                <div class="xfwm-title-left">
+                    <span class="xfwm-icon" aria-hidden="true">&gt;_</span>
+                    <h1 id="title-whoami">ralph@kali: ~ (QTerminal)</h1>
+                </div>
+                <div class="xfwm-controls" aria-hidden="true">
+                    <span class="xfwm-dot xfwm-dot-min"></span>
+                    <span class="xfwm-dot xfwm-dot-max"></span>
+                    <span class="xfwm-dot xfwm-dot-close"></span>
+                </div>
+            </div>
+            <div class="terminal-body">
+                <p class="kali-prompt">
+                    <span class="prompt-line"><span class="prompt-box">┌──(</span><span class="prompt-user">ralph㉿kali</span><span class="prompt-box">)-[</span><span class="prompt-path">~</span><span class="prompt-box">]</span></span>
+                    <span class="prompt-line"><span class="prompt-box">└─$</span> <span class="prompt-cmd">whoami &amp;&amp; cat about.txt</span></span>
+                </p>
+                <div class="whoami-grid">
+                    <div class="profile-avatar">
+                        <img src="images/profile-bw.png" alt="Ralph Cajipe monochrome portrait">
                     </div>
                     <div>
-                        <p class="sys-heading">Ralph Cajipe</p>
-                        <p class="sys-tagline">I develop Web, AI, Machine Learning software, deploying them to production.</p>
-                        <div class="spec-grid">
+                        <p class="profile-name">Ralph Cajipe</p>
+                        <p class="profile-about">🧠 I engineer AI, Machine Learning, and full-stack Web/Mobile software with a 100% production track record. Across every company and organization I’ve joined, my projects never get stuck in R&amp;D. They always ship to production and serve real-world users.</p>
+                        <div class="sys-kv">
                             <div>
-                                <span class="spec-label">System</span>
-                                <span>Software Engineer</span>
+                                <span class="kv-key">Role</span>
+                                <span class="kv-val">Full-Stack | AI/ML, Web, Mobile</span>
                             </div>
                             <div>
-                                <span class="spec-label">Stack</span>
-                                <span>Web, AI/ML, C++, Rust, Node.js, Python</span>
+                                <span class="kv-key">Core Stack</span>
+                                <span class="kv-val">Python, C++, Rust, Node.js, React, Laravel</span>
                             </div>
                             <div>
-                                <span class="spec-label">Location</span>
-                                <span>Philippines (PHT / UTC+8)</span>
+                                <span class="kv-key">Location</span>
+                                <span class="kv-val">Metro Manila, Philippines (UTC+8)</span>
                             </div>
                         </div>
                         <div class="action-row">
-                            <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="xp-btn">LinkedIn</a>
-                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="xp-btn">GitHub</a>
-                            <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="xp-btn">Email</a>
-                            <a href="cpp-rust-projects.html" class="xp-btn xp-btn-accent">Open C:\Projects\Systems\</a>
+                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="kali-btn kali-btn-term">github</a>
+                            <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="kali-btn kali-btn-term">linkedin</a>
+                            <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="kali-btn kali-btn-term">email</a>
+                            <a href="cpp-rust-projects.html" class="kali-btn kali-btn-primary">cd ~/projects/systems</a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="xp-statusbar">
-                <span>Status: Ready</span>
-                <span>Late-XP Shell (Silver / Royale / Olive / Zune / Noir)</span>
-            </div>
         </section>
 
-        <section class="xp-window" id="event-viewer" aria-labelledby="title-timeline">
-            <div class="xp-titlebar">
-                <div class="xp-titlebar-left">
-                    <span class="xp-title-badge" aria-hidden="true">EV</span>
-                    <h2 id="title-timeline">Event Viewer - Career &amp; Education Log</h2>
+        <section class="kali-window" id="experience-log" aria-labelledby="title-exp">
+            <div class="xfwm-titlebar">
+                <div class="xfwm-title-left">
+                    <span class="xfwm-icon" aria-hidden="true">#</span>
+                    <h2 id="title-exp">journalctl --unit=career.service</h2>
                 </div>
-                <div class="xp-window-controls" aria-hidden="true">
-                    <span class="xp-ctrl">_</span>
-                    <span class="xp-ctrl">□</span>
-                    <span class="xp-ctrl xp-ctrl-close">X</span>
+                <div class="xfwm-controls" aria-hidden="true">
+                    <span class="xfwm-dot xfwm-dot-min"></span>
+                    <span class="xfwm-dot xfwm-dot-max"></span>
+                    <span class="xfwm-dot xfwm-dot-close"></span>
                 </div>
             </div>
-            <div class="xp-body">
-                <div class="event-list">
-                    <article class="event-row">
-                        <div class="event-date">2025-Present</div>
-                        <div class="event-logo-placeholder" aria-hidden="true">SE</div>
-                        <div class="event-copy">
-                            <p><strong>Software Engineer</strong></p>
+            <div class="window-body">
+                <div class="log-list">
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Feb 2026 - Dec 2026
+                            <strong>Full-time · 11 mos</strong>
+                        </div>
+                        <div class="log-badge" aria-hidden="true">LT</div>
+                        <div class="log-content">
+                            <h3>Full-Stack Developer | AI/ML, Web, Mobile</h3>
+                            <p class="log-org">legal tech (law firm) · Metro Manila</p>
+                            <p>MoreInLaw - Legal counsel for everyone, with complete privacy.</p>
+                            <p>Led the build and maintenance of two products for law firms: an offline AI drafting system (keeping sensitive client information within the firm instead of sending it online; AI, backend, and frontend across mobile and desktop) and a web platform bringing lawyers and clients together through video calls, shared document editing, chat, and legal workflows.</p>
                         </div>
                     </article>
 
-                    <article class="event-row">
-                        <div class="event-date">2024</div>
-                        <img src="images/DOST-ASTI-Logo-RGB.png" alt="DOST-ASTI Logo" class="event-logo">
-                        <div class="event-copy">
-                            <p>I was an Artificial Intelligence Intern for Philippines' <a href="https://asti.dost.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Science and Technology - Advanced Science and Technology Institute</a>, where I contributed to the Research and Development Division's <a href="https://youtu.be/nD-Ttj9jy5c?si=9KarBaHhgjyzvm3M" target="_blank" rel="noopener noreferrer">Project ROAMER (Robot for Optimized and Autonomous Mission-Enhancement Response)</a>. This involved developing a smart robot capable of detecting banana plant diseases. This includes in-house data labeling, neural network training, the science of making it work, and deployment in production running on our AI supercomputer. Today, it aims to advance agricultural diagnostics, supporting farmers with early disease detection for healthier crops.</p>
-                            <div class="event-gallery">
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Feb 2025 - Jun 2025
+                            <strong>Full-time · 5 mos</strong>
+                        </div>
+                        <div class="log-badge" aria-hidden="true">PY</div>
+                        <div class="log-content">
+                            <h3>Software Engineer</h3>
+                            <p class="log-org">Paynamics Technologies Inc. · Makati, Metro Manila</p>
+                            <p>Responsible for production back-end and front-end software engineering, and integration tasks for one of the Philippines' most trusted and widely used payment platforms. Powers millions of secure transactions for top local and global brands such as TikTok, Lazada, Starbucks, SM, AirAsia, and Converge ICT.</p>
+                        </div>
+                    </article>
+
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Apr 2024 - Jul 2024
+                            <strong>Internship · 4 mos</strong>
+                        </div>
+                        <img src="images/DOST-ASTI-Logo-RGB.png" alt="DOST-ASTI Logo" class="log-logo">
+                        <div class="log-content">
+                            <h3>Artificial Intelligence Engineer Intern</h3>
+                            <p class="log-org">DOST-Advanced Science and Technology Institute · Quezon City</p>
+                            <p>Contributed to the Research and Development Division's <a href="https://youtu.be/nD-Ttj9jy5c?si=9KarBaHhgjyzvm3M" target="_blank" rel="noopener noreferrer">Project ROAMER (Robot for Optimized and Autonomous Mission-Enhancement Response)</a>, building a smart robot capable of detecting banana plant diseases through in-house data labeling, neural network training, and production deployment on DOST-ASTI's AI supercomputer.</p>
+                            <div class="log-gallery">
                                 <img src="images/roamer-ralph.jpg" alt="Ralph with Project ROAMER">
-                                <div class="event-gallery-sub">
+                                <div class="log-gallery-sub">
                                     <img src="images/banana-disease.png" alt="Banana disease detection">
                                     <img src="images/ppt.png" alt="Project ROAMER presentation">
-                                    <img src="images/yolo.png" alt="YOLO model output" class="event-gallery-wide">
+                                    <img src="images/yolo.png" alt="YOLO model output" class="log-gallery-wide">
                                 </div>
                             </div>
                         </div>
                     </article>
 
-                    <article class="event-row">
-                        <div class="event-date">2023-2024</div>
-                        <img src="images/invisible.png" alt="Invisible Hand Inc. Logo" class="event-logo">
-                        <div class="event-copy">
-                            <p>I was a Web Developer Intern at <a href="https://www.facebook.com/invisiblehandinc" target="_blank" rel="noopener noreferrer">Invisible Hand Inc.</a>, where I developed and maintained a web application called <a href="https://talacargosolutions.com/one-crystal" target="_blank" rel="noopener noreferrer">One Crystal Logistics</a>. Think of it like a delivery tracking system, but for businesses importing goods from other countries. Today, it helps them handle paperwork and transportation so their shipments get approved and released by the government's Bureau of Customs.</p>
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Dec 2023 - Mar 2024
+                            <strong>Internship · 4 mos</strong>
+                        </div>
+                        <img src="images/invisible.png" alt="Invisible Hand Inc. Logo" class="log-logo">
+                        <div class="log-content">
+                            <h3>Software Engineer Intern</h3>
+                            <p class="log-org">Invisible Hand Inc. (TALA Cargo Solutions) · Quezon City</p>
+                            <p>Developed and maintained <a href="https://talacargosolutions.com/one-crystal" target="_blank" rel="noopener noreferrer">One Crystal Logistics</a>, a delivery tracking web application for businesses importing goods that streamlines paperwork and transportation for Bureau of Customs approval and release.</p>
                         </div>
                     </article>
 
-                    <article class="event-row">
-                        <div class="event-date">2019-2024</div>
-                        <img src="images/FEU_Tech_official_seal.png" alt="FEU Tech Logo" class="event-logo">
-                        <div class="event-copy">
-                            <p>BSc Computer Science at FEU Institute of Technology with a major in Software Engineering. I transferred here to continue my degree and this is where I specialized on AI/machine learning and web applications.</p>
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Sep 2020 - Dec 2021
+                            <strong>Seasonal · 1 yr 4 mos</strong>
+                        </div>
+                        <div class="log-badge" aria-hidden="true">GD</div>
+                        <div class="log-content">
+                            <h3>Chief Operations Officer &amp; Programs Lead</h3>
+                            <p class="log-org">Google Developer Student Clubs FEU Institute of Technology · Manila</p>
+                            <p>As COO (Aug 2021 - Dec 2021), scaled technical workshops to cover Google Cloud and TensorFlow for AI/ML. As Programs Lead (Sep 2020 - Aug 2021), introduced Android, Flutter, Firebase, and Material UI, empowering over 200 students. <a href="https://g.dev/computeralph" target="_blank" rel="noopener noreferrer">Google Developer Profile</a>.</p>
                         </div>
                     </article>
 
-                    <article class="event-row">
-                        <div class="event-date">2018-2019</div>
-                        <img src="images/wup.png" alt="Wesleyan University-Philippines Logo" class="event-logo">
-                        <div class="event-copy">
-                            <p>BSc Computer Science at Wesleyan University-Philippines. I spent one year studying here, this is where I first got into software development such as web applications and algorithms.</p>
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Jun 2021 - Jul 2021
+                            <strong>Volunteer · 2 mos</strong>
+                        </div>
+                        <div class="log-badge" aria-hidden="true">OM</div>
+                        <div class="log-content">
+                            <h3>Junior Machine Learning Engineer, Volunteer</h3>
+                            <p class="log-org">Omdena · Remote</p>
+                            <p>Contributed to <a href="https://omdenaph-solar.vercel.app" target="_blank" rel="noopener noreferrer">Increasing Renewable Energy Access in Philippines through AI</a>, researching geographic datasets and ML models to identify areas suitable for solar panel installation.</p>
+                        </div>
+                    </article>
+
+                    <article class="log-entry">
+                        <div class="log-meta">
+                            Nov 2019
+                            <strong>Hackathon · 1 mo</strong>
+                        </div>
+                        <div class="log-badge" aria-hidden="true">AI</div>
+                        <div class="log-content">
+                            <h3>Software Developer | Hackathon Participant</h3>
+                            <p class="log-org">AIA Philippines (Life Hackers 2019) · Pasig</p>
+                            <p>Collaborated with a five-member team to reimagine the AIA Vitality wellness mobile app with gamified user journeys aimed at improving daily engagement and long-term habit formation.</p>
+                        </div>
+                    </article>
+
+                    <article class="log-entry log-entry-edu">
+                        <div class="log-meta">
+                            2019 - 2024
+                            <strong>Education</strong>
+                        </div>
+                        <img src="images/FEU_Tech_official_seal.png" alt="FEU Tech Logo" class="log-logo">
+                        <div class="log-content">
+                            <h3>B.S. Computer Science (Software Engineering)</h3>
+                            <p class="log-org">FEU Institute of Technology · Philippines</p>
+                            <p>Specialized in AI, machine learning, and production web applications.</p>
+                        </div>
+                    </article>
+
+                    <article class="log-entry log-entry-edu">
+                        <div class="log-meta">
+                            2018 - 2019
+                            <strong>Education</strong>
+                        </div>
+                        <img src="images/wup.png" alt="Wesleyan University-Philippines Logo" class="log-logo">
+                        <div class="log-content">
+                            <h3>B.S. Computer Science</h3>
+                            <p class="log-org">Wesleyan University-Philippines</p>
+                            <p>First year of undergraduate studies covering web applications and algorithms.</p>
                         </div>
                     </article>
                 </div>
             </div>
-            <div class="xp-statusbar">
-                <span>5 entries</span>
-                <span>Log: CareerHistory.evt</span>
+            <div class="window-status">
+                <span>7 roles + 2 degrees</span>
+                <span>source: linkedin + github</span>
             </div>
         </section>
 
-        <section class="xp-window" id="explorer-projects" aria-labelledby="title-projects">
-            <div class="xp-titlebar">
-                <div class="xp-titlebar-left">
-                    <span class="xp-title-badge" aria-hidden="true">EX</span>
-                    <h2 id="title-projects">C:\Projects\Useful - Windows Explorer</h2>
+        <section class="kali-window" id="thunar-projects" aria-labelledby="title-projects">
+            <div class="xfwm-titlebar">
+                <div class="xfwm-title-left">
+                    <span class="xfwm-icon" aria-hidden="true">/</span>
+                    <h2 id="title-projects">~/projects/featured - Thunar</h2>
                 </div>
-                <div class="xp-window-controls" aria-hidden="true">
-                    <span class="xp-ctrl">_</span>
-                    <span class="xp-ctrl">□</span>
-                    <span class="xp-ctrl xp-ctrl-close">X</span>
+                <div class="xfwm-controls" aria-hidden="true">
+                    <span class="xfwm-dot xfwm-dot-min"></span>
+                    <span class="xfwm-dot xfwm-dot-max"></span>
+                    <span class="xfwm-dot xfwm-dot-close"></span>
                 </div>
             </div>
-            <div class="xp-toolbar">
-                <span class="xp-btn" aria-hidden="true">Back</span>
-                <div class="xp-address">Address: C:\Projects\Useful\</div>
-                <a href="cpp-rust-projects.html" class="xp-btn xp-btn-accent">C++ &amp; Rust Projects →</a>
+            <div class="thunar-toolbar">
+                <div class="thunar-path">/home/ralph/projects/featured</div>
+                <a href="cpp-rust-projects.html" class="kali-btn kali-btn-primary">Open ~/projects/systems -&gt;</a>
             </div>
-            <div class="explorer-layout">
-                <aside class="task-pane" aria-label="Explorer common tasks">
-                    <div class="task-box">
-                        <h3 class="task-box-title">Project Tasks</h3>
-                        <div class="task-box-body">
-                            <a href="cpp-rust-projects.html">Open C++ &amp; Rust Folder</a>
-                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer">Browse GitHub Profile</a>
+            <div class="thunar-layout">
+                <aside class="thunar-sidebar" aria-label="Thunar places">
+                    <div>
+                        <p class="sidebar-group-title">Places</p>
+                        <div class="sidebar-links">
+                            <a href="#terminal-whoami">Home (~)</a>
+                            <a href="#experience-log">career.log</a>
+                            <a href="#thunar-projects" class="active">featured/</a>
+                            <a href="cpp-rust-projects.html">systems/</a>
+                            <a href="#certifications">certs/</a>
+                            <a href="#writing-research">writing.md</a>
                         </div>
                     </div>
-                    <div class="task-box">
-                        <h3 class="task-box-title">Other Places</h3>
-                        <div class="task-box-body">
-                            <a href="#system-properties">System Properties</a>
-                            <a href="#event-viewer">Event Viewer</a>
-                            <a href="#notepad-writing">writing.txt</a>
-                            <a href="#research-help">Research Paper</a>
-                        </div>
-                    </div>
-                    <div class="task-box">
-                        <h3 class="task-box-title">Details</h3>
-                        <div class="task-box-body">
-                            <span>6 featured builds</span>
-                            <span>Tip: Open Start menu to switch real XP themes.</span>
+                    <div>
+                        <p class="sidebar-group-title">Network</p>
+                        <div class="sidebar-links">
+                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer">github.com</a>
+                            <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer">linkedin.com</a>
                         </div>
                     </div>
                 </aside>
-                <div class="explorer-main">
+                <div class="thunar-main">
                     <div class="projects-grid">
+                        <article class="project-card">
+                            <div class="card-img card-img-banner card-banner-teal">
+                                <svg class="card-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+                                </svg>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Ginhawa AI</h3>
+                                <p class="card-desc">A web app to visualize the cities and towns people deserve through AI transformation, helping redesign public spaces so they truly serve people.</p>
+                                <a href="https://github.com/ralphcajipe/ginhawa-ai" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
+                            </div>
+                        </article>
+
                         <article class="project-card">
                             <img src="images/retro/video-lens.png" alt="Video Lens" class="card-img">
                             <div class="card-content">
                                 <h3 class="card-title">Video Lens</h3>
-                                <p class="card-desc">I developed <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer">Video Lens</a>, an AI web application because I was tired of endlessly scrubbing through videos for the right information. It leverages Natural Language Processing (NLP) and Computer Vision with deep learning foundation models for searching, transcription, summarization, and topic detection.</p>
-                                <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <p class="card-desc">AI web app for video content analysis using Computer Vision and NLP: searching in video, transcription, summarization, and topic detection.</p>
+                                <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
 
@@ -188,8 +326,8 @@
                             <img src="images/retro/house.png" alt="Pasig House Prices" class="card-img">
                             <div class="card-content">
                                 <h3 class="card-title">Pasig House Prices Prediction</h3>
-                                <p class="card-desc">I created <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer">Pasig House Prices Prediction</a> using real estate data from Kaggle, TensorFlow Decision Forests, and Gradient Boosted Trees, wrapped in a web app for instant estimated prices.</p>
-                                <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <p class="card-desc">Gradient Boosted Trees built with TensorFlow Decision Forests on Kaggle real estate data, served via an interactive web estimator.</p>
+                                <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
 
@@ -197,17 +335,17 @@
                             <img src="images/retro/earthquake.png" alt="Earthquake Visualization" class="card-img">
                             <div class="card-content">
                                 <h3 class="card-title">Earthquake Visualization</h3>
-                                <p class="card-desc"><a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer">Global Earthquake Data Visualization</a> uses Python and Plotly to fetch USGS data and plot an interactive world map categorized by Richter scale magnitudes.</p>
-                                <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <p class="card-desc">Python and Plotly interactive world map fetching live USGS JSON data and categorizing earthquakes by Richter scale magnitude.</p>
+                                <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
 
                         <article class="project-card">
                             <img src="images/retro/image-colorizer.png" alt="Image Colorizer" class="card-img">
                             <div class="card-content">
-                                <h3 class="card-title">Image Colorizer</h3>
-                                <p class="card-desc"><a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer">Image Colorizer</a> uses DeOldify's deep learning model in a desktop app that lets you pick a black-and-white photo, colorize it, and save the result.</p>
-                                <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <h3 class="card-title">Image Colorizer: Back to Life</h3>
+                                <p class="card-desc">Desktop app powered by DeOldify's deep learning model to colorize black-and-white photos and save the results.</p>
+                                <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
 
@@ -215,124 +353,126 @@
                             <img src="images/retro/iss.png" alt="ISS Tracker" class="card-img">
                             <div class="card-content">
                                 <h3 class="card-title">ISS Tracker</h3>
-                                <p class="card-desc"><a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer">International Space Station Tracker</a> uses the Open Notify API to track the ISS in real-time as it orbits Earth.</p>
-                                <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <p class="card-desc">Real-time International Space Station orbital tracker built with the Open Notify API.</p>
+                                <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
 
                         <article class="project-card">
                             <img src="images/echo-logo.png" alt="ECHO AI Chatbot" class="card-img">
                             <div class="card-content">
-                                <h3 class="card-title">ECHO AI Chatbot</h3>
-                                <p class="card-desc"><a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer">ECHO</a> is a simple web chatbot built with the OpenAI API to offer helpful, creative, and friendly responses.</p>
-                                <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                                <h3 class="card-title">E.C.H.O. AI Chatbot</h3>
+                                <p class="card-desc">Enhanced Chats and Helpful Outputs: a GPT-3.5 chatbot web app designed for helpful, creative, and friendly replies.</p>
+                                <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="kali-btn">github</a>
                             </div>
                         </article>
                     </div>
                 </div>
             </div>
-            <div class="xp-statusbar">
-                <span>6 objects</span>
-                <span>My Computer</span>
+            <div class="window-status">
+                <span>7 items</span>
+                <span>Thunar File Manager</span>
             </div>
         </section>
 
-        <div class="dual-windows">
-            <section class="xp-window" id="notepad-writing" aria-labelledby="title-writing">
-                <div class="xp-titlebar">
-                    <div class="xp-titlebar-left">
-                        <span class="xp-title-badge" aria-hidden="true">TX</span>
-                        <h2 id="title-writing">writing.txt - Notepad</h2>
+        <section class="kali-window" id="certifications" aria-labelledby="title-certs">
+            <div class="xfwm-titlebar">
+                <div class="xfwm-title-left">
+                    <span class="xfwm-icon" aria-hidden="true">*</span>
+                    <h2 id="title-certs">ls ~/certifications</h2>
+                </div>
+                <div class="xfwm-controls" aria-hidden="true">
+                    <span class="xfwm-dot xfwm-dot-min"></span>
+                    <span class="xfwm-dot xfwm-dot-max"></span>
+                    <span class="xfwm-dot xfwm-dot-close"></span>
+                </div>
+            </div>
+            <div class="window-body">
+                <div class="certs-grid">
+                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/VF2GQZZUV7A5" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>Machine Learning Specialization</strong>
+                        <span>Stanford University &amp; DeepLearning.AI</span>
+                    </a>
+                    <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/V5UJU7RBKETB" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>Machine Learning Engineering for Production (MLOps)</strong>
+                        <span>DeepLearning.AI</span>
+                    </a>
+                    <a href="https://www.credly.com/badges/3c723206-75b7-4689-80d0-454bc03ad6ab" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>Certified IT Specialist in Python</strong>
+                        <span>Credly Verified Badge</span>
+                    </a>
+                    <a href="https://www.freecodecamp.org/certification/ralphcajipe/machine-learning-with-python-v7" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>Machine Learning with Python Developer</strong>
+                        <span>freeCodeCamp</span>
+                    </a>
+                    <a href="https://certificates.cs50.io/adc2f033-16f9-4d58-bd33-f48431c2a92e.pdf?size=letter" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>CS50's Introduction to Computer Science</strong>
+                        <span>Harvard University</span>
+                    </a>
+                    <a href="https://certificates.cs50.io/a2df9b8d-b01a-46f4-bca2-25d9082c8c33.pdf?size=letter" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>CS50 Python</strong>
+                        <span>Harvard University</span>
+                    </a>
+                    <a href="https://www.credly.com/earner/earned/badge/9005c877-bcd1-4d80-8b59-d1be77027be0" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>AWS Cloud Quest: Cloud Practitioner</strong>
+                        <span>Amazon Web Services</span>
+                    </a>
+                    <a href="https://www.coursera.org/account/accomplishments/certificate/KAVAW28N32DQ" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>AI For Everyone</strong>
+                        <span>DeepLearning.AI</span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1zRBmMjQUZtSX5DwyFtoOdKy3jgO233nn/view" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>AI Foundations: Machine Learning</strong>
+                        <span>LinkedIn Learning</span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1O7Xs4v7fXaz0qpkW89MvNPJIcGSouB6o/view" target="_blank" rel="noopener noreferrer" class="cert-item">
+                        <strong>Become a Machine Learning Specialist</strong>
+                        <span>LinkedIn Learning</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="dual-windows" id="writing-research">
+            <section class="kali-window" aria-labelledby="title-writing">
+                <div class="xfwm-titlebar">
+                    <div class="xfwm-title-left">
+                        <span class="xfwm-icon" aria-hidden="true">MD</span>
+                        <h2 id="title-writing">writing.md - Mousepad</h2>
                     </div>
-                    <div class="xp-window-controls" aria-hidden="true">
-                        <span class="xp-ctrl xp-ctrl-close">X</span>
+                    <div class="xfwm-controls" aria-hidden="true">
+                        <span class="xfwm-dot xfwm-dot-close"></span>
                     </div>
                 </div>
-                <div class="xp-body">
-                    <div class="xp-inset">
-                        <p class="notepad-intro">Here are some of my short blogs on Medium:</p>
-                        <ul class="notepad-list">
-                            <li>Feb 2022 - <a href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank" rel="noopener noreferrer">The Age of A.I.</a></li>
-                            <li>Feb 2022 - <a href="https://medium.com/@computeralph/path-to-a-free-self-taught-education-in-computer-science-9ee6a0b79fb1" target="_blank" rel="noopener noreferrer">Path to a free self-taught education in Computer Science</a></li>
-                        </ul>
-                    </div>
+                <div class="window-body">
+                    <p class="editor-intro">Short blogs published on Medium:</p>
+                    <ul class="editor-list">
+                        <li>[2022-02] <a href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank" rel="noopener noreferrer">The Age of A.I.</a></li>
+                        <li>[2022-02] <a href="https://medium.com/@computeralph/path-to-a-free-self-taught-education-in-computer-science-9ee6a0b79fb1" target="_blank" rel="noopener noreferrer">Path to a free self-taught education in Computer Science</a></li>
+                    </ul>
                 </div>
             </section>
 
-            <section class="xp-window" id="research-help" aria-labelledby="title-research">
-                <div class="xp-titlebar">
-                    <div class="xp-titlebar-left">
-                        <span class="xp-title-badge" aria-hidden="true">?</span>
-                        <h2 id="title-research">Research - Publication Viewer</h2>
+            <section class="kali-window" aria-labelledby="title-research">
+                <div class="xfwm-titlebar">
+                    <div class="xfwm-title-left">
+                        <span class="xfwm-icon" aria-hidden="true">PDF</span>
+                        <h2 id="title-research">research_2023.pdf - Atril</h2>
                     </div>
-                    <div class="xp-window-controls" aria-hidden="true">
-                        <span class="xp-ctrl xp-ctrl-close">X</span>
+                    <div class="xfwm-controls" aria-hidden="true">
+                        <span class="xfwm-dot xfwm-dot-close"></span>
                     </div>
                 </div>
-                <div class="xp-body">
-                    <div class="xp-inset">
-                        <p class="research-title">
-                            <a href="https://www.researchgate.net/publication/379037487_Video_Content_Analysis_through_Computer_Vision_and_Natural_Language_Processing" target="_blank" rel="noopener noreferrer">Video Content Analysis through Computer Vision and Natural Language Processing</a>
-                            <span class="research-year">2023</span>
-                        </p>
-                        <p class="research-authors">Ralph Cajipe, Charles Santos, Kyle Español, Sally Segundo Jr., Kyle Baltazar</p>
-                    </div>
+                <div class="window-body">
+                    <p class="research-title">
+                        <a href="https://www.researchgate.net/publication/379037487_Video_Content_Analysis_through_Computer_Vision_and_Natural_Language_Processing" target="_blank" rel="noopener noreferrer">Video Content Analysis through Computer Vision and Natural Language Processing</a>
+                        <span class="research-year">2023</span>
+                    </p>
+                    <p class="research-authors">Ralph Cajipe, Charles Santos, Kyle Español, Sally Segundo Jr., Kyle Baltazar</p>
                 </div>
             </section>
         </div>
     </main>
-
-    <nav class="xp-taskbar" aria-label="Windows XP taskbar">
-        <button id="start-trigger" class="start-btn" type="button" commandfor="start-menu" command="toggle-popover" aria-expanded="false" aria-controls="start-menu">
-            <span class="start-btn-flag" aria-hidden="true">XP</span>
-            <span>start</span>
-        </button>
-
-        <div id="start-menu" popover="auto" aria-label="Start menu">
-            <div class="start-header">
-                <img src="images/ralfumi.jpg" alt="Ralph Cajipe">
-                <strong>Ralph Cajipe</strong>
-            </div>
-            <div class="start-columns">
-                <div class="start-col-left">
-                    <p class="start-section-label">Places</p>
-                    <a href="#system-properties" class="start-item">System Properties</a>
-                    <a href="#event-viewer" class="start-item">Event Viewer</a>
-                    <a href="#explorer-projects" class="start-item">Useful Projects</a>
-                    <a href="cpp-rust-projects.html" class="start-item">C++ &amp; Rust Folder</a>
-                    <a href="#notepad-writing" class="start-item">writing.txt</a>
-                    <a href="#research-help" class="start-item">Research Paper</a>
-                </div>
-                <div class="start-col-right">
-                    <p class="start-section-label">Display Properties</p>
-                    <button type="button" class="start-item" data-theme-choice="silver" aria-pressed="true">Luna Silver</button>
-                    <button type="button" class="start-item" data-theme-choice="royale" aria-pressed="false">Royale (2004)</button>
-                    <button type="button" class="start-item" data-theme-choice="olive" aria-pressed="false">Olive Green</button>
-                    <button type="button" class="start-item" data-theme-choice="zune" aria-pressed="false">Zune (2006)</button>
-                    <button type="button" class="start-item" data-theme-choice="noir" aria-pressed="false">Royale Noir</button>
-                    <p class="start-section-label">External</p>
-                    <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="start-item">GitHub</a>
-                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="start-item">LinkedIn</a>
-                    <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="start-item">Email</a>
-                </div>
-            </div>
-            <div class="start-footer">
-                <button type="button" id="logoff-toggle" class="xp-btn">Log Off (Day/Night)</button>
-            </div>
-        </div>
-
-        <div class="taskbar-tasks">
-            <a href="#system-properties" class="task-pill task-pill-active">ralph.sys</a>
-            <a href="#event-viewer" class="task-pill">Event Viewer</a>
-            <a href="#explorer-projects" class="task-pill">C:\Projects</a>
-            <a href="cpp-rust-projects.html" class="task-pill">Systems</a>
-        </div>
-
-        <div class="taskbar-tray" title="Philippine Standard Time (Asia/Manila)">
-            <span class="tray-tag">PHT</span>
-            <span id="tray-clock">--:--</span>
-        </div>
-    </nav>
 </body>
 
 </html>
