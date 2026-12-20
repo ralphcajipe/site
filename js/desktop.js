@@ -330,6 +330,41 @@ function wireTerminal() {
         return;
     }
 
+    const COMMANDS = [
+        'help',
+        'whoami',
+        'neofetch',
+        'ls',
+        'cat about.txt',
+        'cat log.txt',
+        'cat notes.md',
+        'shipped',
+        'systems',
+        'log',
+        'notes',
+        'theme dark',
+        'theme light',
+        'github',
+        'linkedin',
+        'email',
+        'clear',
+    ];
+    const history = [];
+    let historyIndex = -1;
+
+    function longestCommonPrefix(list) {
+        if (list.length === 0) {
+            return '';
+        }
+        let prefix = list[0];
+        for (let i = 1; i < list.length; i += 1) {
+            while (!list[i].startsWith(prefix) && prefix.length > 0) {
+                prefix = prefix.slice(0, -1);
+            }
+        }
+        return prefix;
+    }
+
     function printLine(text, className) {
         const line = document.createElement('div');
         line.className = className ? `term-line ${className}` : 'term-line';
@@ -366,18 +401,27 @@ function wireTerminal() {
     }
 
     function runCommand(raw) {
-        const cmd = raw.trim().toLowerCase();
+        const trimmed = raw.trim();
+        const cmd = trimmed.toLowerCase();
         if (!cmd) {
             return;
         }
-        printLine(`ralph@kali:~# ${raw.trim()}`, 'term-line-cmd');
+        history.push(trimmed);
+        historyIndex = history.length;
+        printLine(`ralph@kali:~# ${trimmed}`, 'term-line-cmd');
 
         if (cmd === 'help') {
-            printLine('commands: whoami, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, clear', 'term-line-muted');
+            printLine('commands: whoami, neofetch, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, clear (tab to autocomplete, ctrl+l to clear)', 'term-line-muted');
             return;
         }
         if (cmd === 'clear') {
             output.textContent = '';
+            return;
+        }
+        if (cmd === 'neofetch') {
+            printLine('OS: Kali Linux  |  Shell: zsh  |  WM: GNOME/xfwm4', 'term-line-path');
+            printLine('Role: Software Engineer | hard-core ai, machine learning & apps', 'term-line-ok');
+            printLine('Location: [REDACTED]', 'term-line-muted');
             return;
         }
         if (cmd === 'ls') {
@@ -429,6 +473,50 @@ function wireTerminal() {
         }
         printLine(`zsh: command not found: ${cmd}. try "help"`, 'term-line-err');
     }
+
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Tab') {
+            event.preventDefault();
+            const current = input.value.toLowerCase();
+            const matches = COMMANDS.filter((item) => item.startsWith(current));
+            if (matches.length === 1) {
+                input.value = matches[0];
+                return;
+            }
+            if (matches.length > 1) {
+                const common = longestCommonPrefix(matches);
+                if (common.length > current.length) {
+                    input.value = common;
+                    return;
+                }
+                printLine(`ralph@kali:~# ${input.value}`, 'term-line-cmd');
+                printLine(matches.join('  '), 'term-line-muted');
+            }
+            return;
+        }
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
+            event.preventDefault();
+            output.textContent = '';
+            return;
+        }
+        if (event.key === 'ArrowUp') {
+            if (history.length === 0) {
+                return;
+            }
+            event.preventDefault();
+            historyIndex = Math.max(0, historyIndex - 1);
+            input.value = history[historyIndex];
+            return;
+        }
+        if (event.key === 'ArrowDown') {
+            if (history.length === 0) {
+                return;
+            }
+            event.preventDefault();
+            historyIndex = Math.min(history.length, historyIndex + 1);
+            input.value = historyIndex < history.length ? history[historyIndex] : '';
+        }
+    });
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();

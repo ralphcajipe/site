@@ -17,7 +17,7 @@ Shared vocabulary for humans and AI agents describing `https://ralphcajipe.githu
 - **Popover ARIA**: Native `toggle` event on `#app-menu` keeps `aria-expanded` accurate on Escape, click, or outside-click dismissal.
 - **Spring Physics (`js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator driving Spatial (`fast`, `default`, `slow`) and critically damped Effects (`fast`, `default`, `slow`) springs with zero CSS `ease`/`cubic-bezier` curves (`no-fixed-easing` rule in `scripts/check.mjs`).
 - **Window Controls (`xfwm4`)**: Flat `_` (minimize), `□` (maximize/restore), `×` (close), `Escape` closes focused secondary window, focus restores to trigger button on close, explicit `state.isOpen` guard prevents close/reopen races, `hasPointerCapture` guards pointer release, and `window.resize` clamps windows inside the viewport.
-- **Interactive `QTerminal`**: Supports `help`, `whoami`, `ls`, `shipped`, `systems`, `log`, `notes`, `theme dark`, `theme light`, `github`, `linkedin`, `email` (with clickable fallback links if popups are blocked), and `clear`.
+- **Interactive `QTerminal`**: Supports `help`, `whoami`, `neofetch`, `ls`, `cat about.txt`, `cat log.txt`, `cat notes.md`, `shipped`, `systems`, `log`, `notes`, `theme dark`, `theme light`, `github`, `linkedin`, `email` (redacted), `clear`, **`Tab` autocomplete**, **`ArrowUp`/`ArrowDown` history**, and **`Ctrl+L` clear**.
 - **Sound**: Intentionally disabled by default (zero autoplay audio).
 - **Reduced Motion**: `prefers-reduced-motion: reduce` switches spatial springs to critically damped / instant transitions.
 
