@@ -1,32 +1,28 @@
 # Feature Map
 
-Shared vocabulary for humans and AI agents describing `https://ralphcajipe.github.io/site/` (authentic `100vh` Kali Linux Xfce desktop with spring physics).
+Shared vocabulary for humans and AI agents describing `https://ralphcajipe.github.io/site/` (Mr. Robot Kali Linux desktop with spring physics and classified dossier folders).
 
 ## Pages
 
 | Workspace | Path | Purpose |
 | :--- | :--- | :--- |
-| `1` (home) | `index.html` | `100vh` Kali desktop with **only `QTerminal` open on load**, 3-line `neofetch` strip, left desktop icons, and toggleable windows (`shipped/`, `log.txt`, `notes.md`) |
-| `2` (systems) | `cpp-rust-projects.html` | Companion `Thunar` window for C++, Rust, Node.js, and AI systems work |
+| `1` (home) | `index.html` | `100vh` Kali desktop with **only `QTerminal` open on load**, custom hand-drawn cartoon avatar, exact role line, left dock, and toggleable windows (`shipped/`, `log.txt`, `notes.md`) |
+| `2` (systems) | `cpp-rust-projects.html` | Companion `systems/` classified dossier archive for C++, Rust, Node.js, and AI systems work |
 | Fallback | `404.html` | Branded Kali `QTerminal` 404 page linking back to `~` and `~/systems` |
 
-## Interactive Flows & Hardening
+## Interactive Flows & Guardrails
 
-- **Top `xfce4-panel`**: `Applications` popover (`commandfor="app-menu" command="toggle-popover"`), workspace switcher (`1` / `2`), active window tabs, `eth0: up`, live 24-hour `PHT` clock (with UTC+8 fallback if `Intl.DateTimeFormat` fails).
-- **Theme Sync**: `kali:theme-change` event keeps `Applications` menu `aria-pressed` and `QTerminal` `theme light|dark` commands synchronized.
-- **Popover ARIA**: Native `toggle` event on `#app-menu` keeps `aria-expanded` accurate on Escape, click, or outside-click dismissal.
-- **Spring Physics (`js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator driving Spatial (`fast`, `default`, `slow`) and critically damped Effects (`fast`, `default`, `slow`) springs with zero CSS `ease`/`cubic-bezier` curves (`no-fixed-easing` rule in `scripts/check.mjs`).
-- **Window Controls (`xfwm4`)**: Flat `_` (minimize), `□` (maximize/restore), `×` (close), `Escape` closes focused secondary window, focus restores to trigger button on close, explicit `state.isOpen` guard prevents close/reopen races, `hasPointerCapture` guards pointer release, and `window.resize` clamps windows inside the viewport.
-- **Interactive `QTerminal`**: Supports `help`, `whoami`, `neofetch`, `ls`, `cat about.txt`, `cat log.txt`, `cat notes.md`, `shipped`, `systems`, `log`, `notes`, `theme dark`, `theme light`, `github`, `linkedin`, `email` (redacted), `clear`, **`Tab` autocomplete**, **`ArrowUp`/`ArrowDown` history**, and **`Ctrl+L` clear**.
-- **Sound**: Intentionally disabled by default (zero autoplay audio).
-- **Reduced Motion**: `prefers-reduced-motion: reduce` switches spatial springs to critically damped / instant transitions.
+- **Classified Dossier Folders (`shipped/` & `systems/`)**: Minimal pitch-black monochrome SVG emblem folder grid inspired by the *Batman v Superman* LexCorp folder interface. Clicking any folder morphs smoothly (via `js/physics.js`) into an inline dossier viewer showing the **full uncropped image**, `FILE_ID`, `STATUS`, tags, 1-line brief, and verified link. `Escape` steps back to the grid before closing the window.
+- **Window Physics (`js/desktop.js` + `js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator (Spatial + critically damped Effects presets, zero CSS `ease`/`cubic-bezier` via `no-fixed-easing`). Element-size edge bounds + elastic rubber-band resistance prevent any window from getting stuck behind the `28px` top bar or `68px` dock.
+- **Interactive `QTerminal`**: Supports chained `&&` commands, `Tab` autocomplete, `ArrowUp`/`ArrowDown` history, `Ctrl+L` clear, `neofetch`, `whoami`, `cat about.txt`, `ls`, `shipped`, `systems`, `log`, `notes`, `theme dark|light`, `github`, `linkedin`, `email` (`[REDACTED]`), and `clear`.
+- **Privacy**: `UTC` clock (no timezone leak), location and email `[REDACTED]`, enforced by `no-pii-leak` in `scripts/check.mjs`.
 
 ## Proof That a Change Works
 
-1. `node scripts/check.mjs` exits `0` (checks `index.html`, `cpp-rust-projects.html`, `404.html`, including `no-fixed-easing`).
+1. `node scripts/check.mjs` exits `0` (`no-fixed-easing`, `no-pii-leak`, `no-comments`, balanced `<div>`, local asset checks).
 2. `node scripts/verify-server.mjs --smoke` exits `0`.
 3. Browser check at `http://127.0.0.1:8080`:
-   - Rapid open/close on `shipped/` never leaves a window stuck hidden.
-   - Dragging near edge + resizing narrower clamps window inside viewport.
-   - `theme light` in `QTerminal` updates `Kali-Light` `aria-pressed="true"` in `Applications`.
-   - `404.html` renders cleanly and links back to `index.html`.
+   - `shipped/` and `systems/` render clean pitch-black emblem folder grids.
+   - Clicking **ROAMER**, **Video Lens**, or **Colorizer** shows the full uncropped image inside the dossier viewer.
+   - Clicking **MoreInLaw** opens `https://moreinlaw.net/get`.
+   - `Escape` steps back from dossier to grid, then closes the window.

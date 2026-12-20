@@ -611,6 +611,124 @@ document.querySelectorAll('[data-panel-window]').forEach((pill) => {
     });
 });
 
+function wireDossiers() {
+    const shells = document.querySelectorAll('[data-dossier-shell]');
+    for (const shell of shells) {
+        const grid = shell.querySelector('.dossier-grid');
+        const viewer = shell.querySelector('.dossier-viewer');
+        const backBtn = shell.querySelector('[data-dossier-back]');
+        const imgEl = shell.querySelector('.dossier-media img');
+        const emblemTarget = shell.querySelector('.dossier-media-emblem');
+        const codeEl = shell.querySelector('[data-dossier-code]');
+        const statusEl = shell.querySelector('[data-dossier-status]');
+        const titleEl = shell.querySelector('[data-dossier-title]');
+        const descEl = shell.querySelector('[data-dossier-desc]');
+        const tagsEl = shell.querySelector('[data-dossier-tags]');
+        const linkEl = shell.querySelector('[data-dossier-link]');
+        const metaCount = shell.querySelector('[data-dossier-meta]');
+        if (!grid || !viewer || !backBtn) {
+            continue;
+        }
+
+        const scaleSpring = createSpringValue(1, physics.spatial.default, true, (v) => {
+            viewer.style.transform = `scale(${v.toFixed(4)})`;
+        });
+        const opacitySpring = createSpringValue(1, physics.effects.fast, false, (v) => {
+            viewer.style.opacity = v.toFixed(4);
+        });
+
+        function showGrid() {
+            viewer.hidden = true;
+            grid.hidden = false;
+            if (metaCount) {
+                metaCount.textContent = metaCount.dataset.defaultLabel || 'FILES';
+            }
+            const last = shell.dataset.lastCode;
+            if (last) {
+                const tile = shell.querySelector(`[data-code="${last}"]`);
+                if (tile && typeof tile.focus === 'function') {
+                    tile.focus();
+                }
+            }
+        }
+
+        shell._closeDossier = showGrid;
+        shell._isDossierOpen = () => !viewer.hidden;
+
+        shell.querySelectorAll('[data-dossier-open]').forEach((tile) => {
+            tile.addEventListener('click', () => {
+                const code = tile.dataset.code || '';
+                const title = tile.dataset.title || '';
+                const desc = tile.dataset.desc || '';
+                const status = tile.dataset.status || 'PRODUCTION';
+                const tags = tile.dataset.tags || '';
+                const href = tile.dataset.href || '';
+                const linkLabel = tile.dataset.linkLabel || 'open link';
+                const imgSrc = tile.dataset.img || '';
+                const imgAlt = tile.dataset.imgAlt || title;
+
+                shell.dataset.lastCode = code;
+                if (codeEl) {
+                    codeEl.textContent = code;
+                }
+                if (statusEl) {
+                    statusEl.textContent = `STATUS // ${status}`;
+                }
+                if (titleEl) {
+                    titleEl.textContent = title;
+                }
+                if (descEl) {
+                    descEl.textContent = desc;
+                }
+                if (tagsEl) {
+                    tagsEl.textContent = tags;
+                }
+                if (metaCount) {
+                    metaCount.textContent = `VIEWING // ${code}`;
+                }
+
+                if (imgEl && emblemTarget) {
+                    if (imgSrc) {
+                        imgEl.src = imgSrc;
+                        imgEl.alt = imgAlt;
+                        imgEl.hidden = false;
+                        emblemTarget.hidden = true;
+                    } else {
+                        imgEl.hidden = true;
+                        imgEl.removeAttribute('src');
+                        const svg = tile.querySelector('svg');
+                        if (svg) {
+                            emblemTarget.setAttribute('viewBox', svg.getAttribute('viewBox') || '0 0 64 64');
+                            emblemTarget.replaceChildren(...[...svg.children].map((node) => node.cloneNode(true)));
+                        }
+                        emblemTarget.hidden = false;
+                    }
+                }
+
+                if (linkEl) {
+                    if (href) {
+                        linkEl.href = href;
+                        linkEl.textContent = linkLabel;
+                        linkEl.hidden = false;
+                    } else {
+                        linkEl.hidden = true;
+                    }
+                }
+
+                grid.hidden = true;
+                viewer.hidden = false;
+                scaleSpring.setImmediate(0.96);
+                opacitySpring.setImmediate(0);
+                scaleSpring.to(1, { preset: physics.spatial.default });
+                opacitySpring.to(1, { preset: physics.effects.fast });
+                backBtn.focus();
+            });
+        });
+
+        backBtn.addEventListener('click', showGrid);
+    }
+}
+
 document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') {
         return;
@@ -618,6 +736,14 @@ document.addEventListener('keydown', (event) => {
     const appMenu = document.getElementById('app-menu');
     if (appMenu && (appMenu.matches(':popover-open') || appMenu.classList.contains(':popover-open'))) {
         return;
+    }
+    if (activeWindowId) {
+        const winEl = document.getElementById(activeWindowId);
+        const dossierShell = winEl && winEl.querySelector('[data-dossier-shell]');
+        if (dossierShell && typeof dossierShell._isDossierOpen === 'function' && dossierShell._isDossierOpen()) {
+            dossierShell._closeDossier();
+            return;
+        }
     }
     if (activeWindowId && activeWindowId !== 'win-terminal' && activeWindowId !== 'win-systems') {
         closeWindow(activeWindowId);
@@ -632,7 +758,9 @@ window.addEventListener('resize', () => {
     resizeTimer = window.setTimeout(clampAllWindowsOnResize, 60);
 });
 
+wireDossiers();
 wireTactileGroup('.desktop-icon');
 wireTactileGroup('.panel-task');
+wireTactileGroup('.dossier-tile');
 wireTerminal();
 updatePanelTabs();
