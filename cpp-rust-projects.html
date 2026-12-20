@@ -5,281 +5,28 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>C++ & Rust Projects - Ralph Cajipe</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="images/2by2.ico" type="images/x-icon">
-
-    <!-- Fonts -->
+    <link rel="icon" href="images/2by2.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet" />
-    <!--CDN of tailwind css-->
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
-    <!-- Scripts -->
-    <script type="module" src="http://[::1]:5173/@vite/client"></script>
-    <link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" />
-    <script type="module" src="http://[::1]:5173/resources/js/app.js"></script>
-
-    <style>
-        body.dark-mode {
-            background-color: #18181b;
-        }
-
-        .dark-mode .bg-white {
-            background-color: #23232a !important;
-        }
-
-        .dark-mode .text-gray-900 {
-            color: #f3f4f6 !important;
-        }
-
-        .dark-mode .text-gray-600 {
-            color: #d1d5db !important;
-        }
-
-        .dark-mode .text-gray-500 {
-            color: #9ca3af !important;
-        }
-
-        .dark-mode .border-gray-300 {
-            border-color: #3f3f46 !important;
-        }
-
-        .dark-mode .border-gray-400 {
-            border-color: #52525b !important;
-        }
-
-        .dark-mode .bg-gray-100 {
-            background-color: #18181b !important;
-        }
-
-        .dark-mode .bg-gray-200 {
-            background-color: #23232a !important;
-        }
-
-        .dark-mode .shadow-lg {
-            box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.7) !important;
-        }
-
-        .dark-mode .underline:hover {
-            color: #60a5fa !important;
-        }
-
-        .social-icon-svg {
-            filter: invert(0);
-            color: black;
-        }
-
-        body.dark-mode .social-icon-svg {
-            filter: invert(1) brightness(2) grayscale(1) contrast(100);
-            color: white !important;
-        }
-
-        body.dark-mode .social-icon-svg[stroke] {
-            stroke: white !important;
-        }
-
-        body,
-        html {
-            font-family: 'Inter', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif !important;
-            font-feature-settings: "ss01", "cv01", "cv02", "cv03", "cv04", "cv11";
-            letter-spacing: 0.01em;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-family: 'Inter', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif !important;
-            font-weight: 600;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-            align-items: start;
-        }
-
-        .project-card {
-            background: #18181b;
-            border-radius: 1.25rem;
-            overflow: hidden;
-            box-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.18);
-            display: flex;
-            flex-direction: column;
-            min-height: 320px;
-            transition: box-shadow 0.2s, transform 0.2s;
-        }
-
-        .project-card:hover {
-            box-shadow: 0 4px 32px 0 rgba(16, 163, 127, 0.18);
-            transform: translateY(-4px) scale(1.02);
-        }
-
-        .project-card .card-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background: #23232a;
-        }
-
-        .project-card .card-content {
-            padding: 1.5rem 1.25rem 1.25rem 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .project-card .card-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-card .card-meta {
-            color: #10a37f;
-            font-size: 0.98rem;
-            font-weight: 500;
-        }
-
-        .project-card .card-desc {
-            display: block;
-            font-size: 1rem;
-            color: #d1d5db;
-            margin-top: 0.5rem;
-        }
-
-        .project-card .card-desc.long {
-            font-size: 0.9rem;
-            color: #a1a1aa;
-            max-height: none;
-            overflow: visible;
-        }
-
-        .project-card .card-link {
-            color: #10a37f;
-            font-size: 0.98rem;
-            font-weight: 500;
-            margin-top: 0.5rem;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .project-card .card-link:hover {
-            color: #13efb1;
-            text-decoration: underline;
-        }
-
-        .project-card {
-            transition: all 0.3s ease-in-out;
-        }
-
-        .project-card .card-desc {
-            overflow: hidden;
-            max-height: 4.5rem;
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .project-card.expanded .card-desc {
-            max-height: none;
-        }
-
-        .language-badge {
-            display: inline-flex;
-            align-self: flex-start;
-            gap: 0.35rem;
-            padding: 0.25rem 0.6rem;
-            background-color: #10a37f;
-            color: #ffffff;
-            border-radius: 9999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-right: 0.5rem;
-            margin-top: 0.5rem;
-            line-height: 1;
-        }
-
-        .language-badge img {
-            width: 16px;
-            height: 16px;
-            filter: invert(1);
-        }
-
-        .badge-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        .badge-link-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.5rem;
-        }
-
-        @media (max-width: 900px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .breadcrumb {
-            margin-bottom: 2rem;
-        }
-
-        .breadcrumb a {
-            color: #10a37f;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .breadcrumb a:hover {
-            color: #13efb1;
-            text-decoration: underline;
-        }
-
-        .pointer-icon {
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-            margin-right: 6px;
-            vertical-align: middle;
-            filter: drop-shadow(0 0 3px rgba(16, 163, 127, 0.8)) drop-shadow(0 0 6px rgba(16, 163, 127, 0.4));
-            transition: filter 0.2s, transform 0.2s;
-        }
-
-        .card-link:hover .pointer-icon {
-            filter: drop-shadow(0 0 5px rgba(19, 239, 177, 1)) drop-shadow(0 0 10px rgba(19, 239, 177, 0.6));
-            transform: scale(1.15);
-        }
-    </style>
+    <link rel="stylesheet" href="styles/site.css">
+    <script src="js/theme.js" defer></script>
 </head>
 
 <body class="antialiased bg-gray-100 flex items-center justify-center min-h-screen p-4" id="body">
     <div class="w-full max-w-4xl bg-white rounded-lg shadow-lg p-8">
-        <!-- Back to Ralph Cajipe's Home -->
         <div class="breadcrumb">
             <a href="index.html">← Back to Ralph Cajipe's Home</a>
         </div>
 
-        <!-- Page Header -->
         <div class="mb-8">
             <h1 class="text-4xl font-bold text-gray-900 mb-2">Projects on C++, Rust, Node, Python, AI/ML</h1>
         </div>
 
-        <!-- Projects Grid -->
         <div class="bg-transparent p-0 mt-8">
             <div class="projects-grid">
-                <!-- Redact C++ Project -->
                 <div class="project-card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); display: flex; align-items: center; justify-content: center;">
+                    <div class="card-img card-img-banner card-banner-slate">
                         <svg class="w-24 h-24 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                         </svg>
@@ -293,74 +40,69 @@
                             </div>
                         </div>
                         <div class="badge-link-row">
-                            <a href="https://github.com/ralphcajipe/redact" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View on GitHub</a>
+                            <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View on GitHub</a>
                         </div>
-                        <div class="card-desc long">This is Redact, a prototype for high-performance redaction, ideal for  legal teams, compliance departments, and any organization handling sensitive document processing. This involved building an optimized engine in C++ to automate the protection of sensitive data within massive document sets. This includes optimized string manipulation and streaming Input-Output for near-zero memory overhead. It aims to protect client confidentiality by ensuring precision in redactions.</div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Redact Rust Security Engine -->
-                                        <div class="project-card">
-                                            <div class="card-img" style="background: linear-gradient(135deg, #7c2d12 0%, #431407 100%); display: flex; align-items: center; justify-content: center;">
-                                                <svg class="w-24 h-24 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                                </svg>
-                                            </div>
-                                            <div class="card-content">
-                                                <div class="card-title">Redact in Rust</div>
-                                                <div class="badge-row">
-                                                    <div class="language-badge">
-                                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/rust.svg" alt="Rust logo">
-                                                        <span>Rust</span>
-                                                    </div>
-                                                </div>
-                                                <div class="badge-link-row">
-                                                    <a href="https://github.com/ralphcajipe/redact" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View on GitHub</a>
-                                                </div>
-                                                <div class="card-desc long">I continued the security-focused engine for Redact, focusing on memory safety and data integrity. This involved leveraging Rust's ownership model to prevent unauthorized memory access during file processing. This includes the implementation of digital hashing to ensure a secure chain of custody. It aims to provide a tamper-proof digital fingerprint for sensitive documents.</div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Paynamics Dashboard -->
-                                        <div class="project-card">
-                                            <div class="card-img" style="background: linear-gradient(135deg, #374151 0%, #1f2937 100%); display: flex; align-items: center; justify-content: center;">
-                                                <svg class="w-24 h-24 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                                </svg>
-                                            </div>
-                                            <div class="card-content">
-                                                <div class="card-title">Paynamics Dashboard</div>
-                                                <div class="badge-row">
-                                                    <div class="language-badge">
-                                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/nodedotjs.svg" alt="Node.js logo">
-                                                        <span>Node.js</span>
-                                                    </div>
-                                                    <div class="language-badge">
-                                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/html5.svg" alt="HTML logo">
-                                                        <span>HTML</span>
-                                                    </div>
-                                                    <div class="language-badge">
-                                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/css3.svg" alt="CSS logo">
-                                                        <span>CSS</span>
-                                                    </div>
-                                                    <div class="language-badge">
-                                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/javascript.svg" alt="JavaScript logo">
-                                                        <span>JavaScript</span>
-                                                    </div>
-                                                </div>
-                                                <div class="card-desc long">
-                                                    Responsible for back-end and front-end software engineering relying on Node.js ecosystem, and integration tasks for one of Philippines’ most trusted and widely used payment platforms. Today, it powers millions of secure transactions for top local and global brands such as TikTok, Lazada, Starbucks, SM, AirAsia, and Converge ICT.
-                                                </div>
-                                                <div class="badge-link-row">
-                                                    <a href="https://ptidashboard.paynamics.net/" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View Dashboard</a>
-                                                    <a href="https://paynamics.com/" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> Visit Paynamics</a>
-                                                </div>
+                        <div class="card-desc long">This is Redact, a prototype for high-performance redaction, ideal for legal teams, compliance departments, and any organization handling sensitive document processing. This involved building an optimized engine in C++ to automate the protection of sensitive data within massive document sets. This includes optimized string manipulation and streaming Input-Output for near-zero memory overhead. It aims to protect client confidentiality by ensuring precision in redactions.</div>
                     </div>
                 </div>
 
-                <!-- Project ROAMER -->
                 <div class="project-card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); display: flex; align-items: center; justify-content: center;">
+                    <div class="card-img card-img-banner card-banner-rust">
+                        <svg class="w-24 h-24 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Redact in Rust</div>
+                        <div class="badge-row">
+                            <div class="language-badge">
+                                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/rust.svg" alt="Rust logo">
+                                <span>Rust</span>
+                            </div>
+                        </div>
+                        <div class="badge-link-row">
+                            <a href="https://github.com/ralphcajipe/redact" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View on GitHub</a>
+                        </div>
+                        <div class="card-desc long">I continued the security-focused engine for Redact, focusing on memory safety and data integrity. This involved leveraging Rust's ownership model to prevent unauthorized memory access during file processing. This includes the implementation of digital hashing to ensure a secure chain of custody. It aims to provide a tamper-proof digital fingerprint for sensitive documents.</div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-img card-img-banner card-banner-gray">
+                        <svg class="w-24 h-24 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Paynamics Dashboard</div>
+                        <div class="badge-row">
+                            <div class="language-badge">
+                                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/nodedotjs.svg" alt="Node.js logo">
+                                <span>Node.js</span>
+                            </div>
+                            <div class="language-badge">
+                                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/html5.svg" alt="HTML logo">
+                                <span>HTML</span>
+                            </div>
+                            <div class="language-badge">
+                                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/css3.svg" alt="CSS logo">
+                                <span>CSS</span>
+                            </div>
+                            <div class="language-badge">
+                                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/javascript.svg" alt="JavaScript logo">
+                                <span>JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="card-desc long">Responsible for back-end and front-end software engineering relying on Node.js ecosystem, and integration tasks for one of Philippines' most trusted and widely used payment platforms. Today, it powers millions of secure transactions for top local and global brands such as TikTok, Lazada, Starbucks, SM, AirAsia, and Converge ICT.</div>
+                        <div class="badge-link-row">
+                            <a href="https://ptidashboard.paynamics.net/" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View Dashboard</a>
+                            <a href="https://paynamics.com/" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> Visit Paynamics</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-img card-img-banner card-banner-navy">
                         <svg class="w-24 h-24 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
                             <circle cx="7" cy="12" r="3"/>
                             <circle cx="17" cy="12" r="3"/>
@@ -387,16 +129,15 @@
                             </div>
                         </div>
                         <div class="badge-link-row">
-                            <a href="https://youtu.be/nD-Ttj9jy5c?si=DpF739IMd5Xr4sic" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> Featured on GMA News episode</a>
-                            <a href="https://youtu.be/p4d40gD3Meg?si=x03peuy8QNcHwt5H" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> DOST TV</a>
+                            <a href="https://youtu.be/nD-Ttj9jy5c?si=DpF739IMd5Xr4sic" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> Featured on GMA News episode</a>
+                            <a href="https://youtu.be/p4d40gD3Meg?si=x03peuy8QNcHwt5H" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> DOST TV</a>
                         </div>
                         <div class="card-desc long">I was an AI Intern for Philippines' Department of Science and Technology - Advanced Science and Technology Institute, where I contributed to Project ROAMER (Robot for Optimized and Autonomous Mission-Enhancement Response). This involved developing a smart robot capable of detecting banana plant diseases. This includes in-house data labeling, neural network training, the science of making C++ and Python work together, and deployment in production running on our AI supercomputer. Today, it aims to advance agricultural diagnostics, supporting farmers with early disease detection for healthier crops.</div>
                     </div>
                 </div>
 
-                <!-- Video Lens -->
                 <div class="project-card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #5b21b6 0%, #3f0f5c 100%); display: flex; align-items: center; justify-content: center;">
+                    <div class="card-img card-img-banner card-banner-purple">
                         <svg class="w-24 h-24 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
                         </svg>
@@ -418,33 +159,15 @@
                             </div>
                         </div>
                         <div class="badge-link-row">
-                            <a href="https://cs-expo-2023.vercel.app/projects/S.T.A.R.K." class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View Live</a>
-                            <a href="https://github.com/starkproj" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> GitHub</a>
+                            <a href="https://cs-expo-2023.vercel.app/projects/S.T.A.R.K." target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> View Live</a>
+                            <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="card-link"><img src="images/pointer.svg" alt="pointer" class="pointer-icon"> GitHub</a>
                         </div>
                         <div class="card-desc long">I led the development for 'Video Lens,' an award-winning AI thesis. This involved understanding first how C powers the Python language used, and understanding C++ that powers the 5-stage AI models in Python for large-scale video analysis. This includes transcription, summarization, and NLP-driven querying, and the science of deploying it in production via Docker and AWS. Today, it helps users transform hundreds of hours of video into searchable, actionable data.</div>
                     </div>
                 </div>
             </div>
         </div>
-
-
     </div>
-
-    <script>
-        // Dark mode toggle based on system preference
-        (function() {
-            const body = document.getElementById('body');
-            function setDarkMode() {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    body.classList.add('dark-mode');
-                } else {
-                    body.classList.remove('dark-mode');
-                }
-            }
-            setDarkMode();
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setDarkMode);
-        })();
-    </script>
 </body>
 
 </html>

@@ -5,220 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ralph Cajipe</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="images/2by2.ico" type="images/x-icon">
-
-    <!-- Fonts -->
+    <link rel="icon" href="images/2by2.ico" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet" />
-    <!--CDN of tailwind css-->
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
-    <!-- Scripts -->
-    <script type="module" src="http://[::1]:5173/@vite/client"></script>
-    <link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" />
-    <script type="module" src="http://[::1]:5173/resources/js/app.js"></script>
-
-    <style>
-        body.dark-mode {
-            background-color: #18181b;
-        }
-
-        .dark-mode .bg-white {
-            background-color: #23232a !important;
-        }
-
-        .dark-mode .text-gray-900 {
-            color: #f3f4f6 !important;
-        }
-
-        .dark-mode .text-gray-600 {
-            color: #d1d5db !important;
-        }
-
-        .dark-mode .text-gray-500 {
-            color: #9ca3af !important;
-        }
-
-        .dark-mode .border-gray-300 {
-            border-color: #3f3f46 !important;
-        }
-
-        .dark-mode .border-gray-400 {
-            border-color: #52525b !important;
-        }
-
-        .dark-mode .bg-gray-100 {
-            background-color: #18181b !important;
-        }
-
-        .dark-mode .bg-gray-200 {
-            background-color: #23232a !important;
-        }
-
-        .dark-mode .shadow-lg {
-            box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.7) !important;
-        }
-
-        .dark-mode .underline:hover {
-            color: #60a5fa !important;
-        }
-
-        .social-icon-svg {
-            filter: invert(0);
-            color: black;
-        }
-
-        body.dark-mode .social-icon-svg {
-            filter: invert(1) brightness(2) grayscale(1) contrast(100);
-            color: white !important;
-        }
-
-        body.dark-mode .social-icon-svg[stroke] {
-            stroke: white !important;
-        }
-
-        body,
-        html {
-            font-family: 'Inter', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif !important;
-            font-feature-settings: "ss01", "cv01", "cv02", "cv03", "cv04", "cv11";
-            letter-spacing: 0.01em;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
-            font-family: 'Inter', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif !important;
-            font-weight: 600;
-        }
-
-        .openai-projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-            align-items: start;
-            /* Ensures cards align at the top and resizing doesn't affect others */
-        }
-
-        .openai-card {
-            background: #18181b;
-            border-radius: 1.25rem;
-            overflow: hidden;
-            box-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.18);
-            display: flex;
-            flex-direction: column;
-            min-height: 320px;
-            transition: box-shadow 0.2s, transform 0.2s;
-        }
-
-        .openai-card:hover {
-            box-shadow: 0 4px 32px 0 rgba(16, 163, 127, 0.18);
-            transform: translateY(-4px) scale(1.02);
-        }
-
-        .openai-card .card-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background: #23232a;
-        }
-
-        .openai-card .card-content {
-            padding: 1.5rem 1.25rem 1.25rem 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .openai-card .card-title {
-            font-size: 1.5rem;
-            /* Increased font size for better visibility */
-            font-weight: 700;
-            /* Bolder font weight */
-            color: #ffffff;
-            /* White color for better contrast */
-            margin-bottom: 0.5rem;
-            /* Added spacing below the title */
-        }
-
-        .openai-card .card-meta {
-            color: #10a37f;
-            font-size: 0.98rem;
-            font-weight: 500;
-        }
-
-        .openai-card .card-desc {
-            display: block;
-            font-size: 1rem;
-            /* Smaller font size for extended descriptions */
-            color: #d1d5db;
-            /* Light gray color for readability */
-            margin-top: 0.5rem;
-            /* Added spacing above the description */
-        }
-
-        .openai-card .card-desc.long {
-            font-size: 0.9rem;
-            /* Smaller font size to distinguish extended descriptions */
-            color: #a1a1aa;
-            max-height: none;
-            overflow: visible;
-        }
-
-        .openai-card .card-link {
-            color: #10a37f;
-            /* Green color for better visibility */
-            font-size: 0.98rem;
-            font-weight: 500;
-            margin-top: 0.5rem;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .openai-card .card-link:hover {
-            color: #13efb1;
-            /* Brighter green on hover */
-            text-decoration: underline;
-        }
-
-        .openai-card {
-            transition: all 0.3s ease-in-out;
-        }
-
-        .openai-card .card-desc {
-            overflow: hidden;
-            max-height: 4.5rem;
-            /* Default height for short descriptions */
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .openai-card.expanded .card-desc {
-            max-height: none;
-            /* Allow full height for expanded descriptions */
-        }
-
-        .zoomed-img {
-            transform: scale(1.20);
-            object-position: center 20%;
-            transition: transform 0.3s;
-        }
-
-        @media (max-width: 900px) {
-            .openai-projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles/site.css">
+    <script src="js/theme.js" defer></script>
 </head>
 
 <body class="antialiased bg-gray-100 flex items-center justify-center min-h-screen p-4" id="body">
     <div class="w-full max-w-4xl bg-white rounded-lg shadow-lg p-8">
-        <!-- Profile Section -->
         <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
             <div class="w-48 h-48 overflow-hidden rounded-full">
                 <img src="images/ralfumi.jpg" alt="Profile Picture" class="w-full h-full object-cover">
@@ -230,36 +26,29 @@
                     them to production.
                 </p>
 
-                <!-- Social Links -->
                 <div class="flex gap-4 justify-center md:justify-start mt-2">
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark-mode:bg-[#23232a] shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
+                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
                         <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"
                             class="w-6 h-6 social-icon-svg">
                     </a>
-                    <!-- GitHub -->
-                    <a href="https://github.com/ralphcajipe" target="_blank"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark-mode:bg-[#23232a] shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
+                    <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
                         <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub"
                             class="w-6 h-6 social-icon-svg">
                     </a>
-                    <!-- Email -->
-                    <a href="mailto:ralphcajipe@gmail.com" target="_blank"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark-mode:bg-[#23232a] shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
-                        <svg class="w-6 h-6" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                    <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
+                        <svg class="w-6 h-6 email-icon-svg" fill="none" stroke-width="2" viewBox="0 0 24 24">
                             <rect width="20" height="16" x="2" y="4" rx="2" />
                             <path d="M22 6.5 12 13 2 6.5" />
                         </svg>
                     </a>
                 </div>
-                <!-- End Social Links -->
             </div>
         </div>
 
-        <!-- Timeline Section -->
         <div class="space-y-4">
-            <!-- 2025 - Present -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2025-Present</div>
                 <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
@@ -283,22 +72,22 @@
                     </div>
                 </div>
             </div>
-            <!-- DOST - ASTI -->
+
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2024</div>
                 <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
                     <div class="flex items-center gap-4 mb-2">
                         <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/DOST-ASTI-Logo-RGB.png" alt="Company Logo"
+                            <img src="images/DOST-ASTI-Logo-RGB.png" alt="DOST-ASTI Logo"
                                 class="w-full h-full object-contain">
                         </div>
                         <div>
                             <p class="text-gray-600 text-xs md:text-sm lg:text-base">I was an Artificial Intelligence
-                                Intern for Philippines' <a href="https://asti.dost.gov.ph/" target="_blank"
+                                Intern for Philippines' <a href="https://asti.dost.gov.ph/" target="_blank" rel="noopener noreferrer"
                                     class="text-blue-500 underline hover:underline">Department of Science and Technology
                                     - Advanced Science and Technology Institute</a>, where I contributed to the Research
                                 and Development Division's <a href="https://youtu.be/nD-Ttj9jy5c?si=9KarBaHhgjyzvm3M"
-                                    target="_blank" class="text-blue-500 underline hover:underline">Project ROAMER
+                                    target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Project ROAMER
                                     (Robot for Optimized
                                     and Autonomous Mission-Enhancement Response)</a>. This involved developing a smart
                                 robot capable of detecting banana plant diseases. This includes in-house data labeling,
@@ -308,37 +97,35 @@
                         </div>
                     </div>
                     <div class="flex flex-col md:flex-row gap-4 mt-4">
-                        <!-- Left Image Container -->
                         <div class="w-full md:w-1/2">
-                            <img src="images/roamer-ralph.jpg" alt="Left Image"
+                            <img src="images/roamer-ralph.jpg" alt="Ralph with Project ROAMER"
                                 class="w-full h-full object-cover aspect-w-1 aspect-h-1">
                         </div>
-                        <!-- Right Image Container (Collage) -->
                         <div class="w-full md:w-1/2 grid grid-cols-2 gap-2">
-                            <img src="images/banana-disease.png" alt="Collage Image 1"
+                            <img src="images/banana-disease.png" alt="Banana disease detection"
                                 class="w-full h-full object-cover">
-                            <img src="images/ppt.png" alt="Collage Image 2" class="w-full h-full object-cover">
-                            <img src="images/yolo.png" alt="Collage Image 3"
+                            <img src="images/ppt.png" alt="Project ROAMER presentation"
+                                class="w-full h-full object-cover">
+                            <img src="images/yolo.png" alt="YOLO model output"
                                 class="w-full h-full object-cover col-span-2">
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Invisible Hand Inc. -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2023-2024</div>
                 <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
                     <div class="flex items-center gap-4 mb-2">
                         <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/invisible.png" alt="Company Logo" class="w-full h-full object-contain">
+                            <img src="images/invisible.png" alt="Invisible Hand Inc. Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <p class="text-gray-600 text-xs md:text-sm lg:text-base">I was a Web Developer Intern at <a
-                                    href="https://www.facebook.com/invisiblehandinc" target="_blank"
+                                    href="https://www.facebook.com/invisiblehandinc" target="_blank" rel="noopener noreferrer"
                                     class="text-blue-500 underline hover:underline">Invisible Hand Inc.</a>, where I
                                 developed and maintained a web application called <a
-                                    href="https://talacargosolutions.com/one-crystal" target="_blank"
+                                    href="https://talacargosolutions.com/one-crystal" target="_blank" rel="noopener noreferrer"
                                     class="text-blue-500 underline hover:underline">One Crystal Logistics</a>. Think of
                                 it like a delivery tracking system, but for businesses importing goods from other
                                 countries. Today, it helps them handle paperwork and transportation so their shipments
@@ -349,13 +136,12 @@
                 </div>
             </div>
 
-            <!-- FEU Tech timeline -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2019-2024</div>
                 <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
                     <div class="flex items-center gap-4 mb-2">
                         <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/FEU_Tech_official_seal.png" alt="Company Logo"
+                            <img src="images/FEU_Tech_official_seal.png" alt="FEU Tech Logo"
                                 class="w-full h-full object-contain">
                         </div>
                         <div>
@@ -368,13 +154,12 @@
                 </div>
             </div>
 
-            <!-- Wesleyan University-Philippines timeline -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2018-2019</div>
                 <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
                     <div class="flex items-center gap-4 mb-2">
                         <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/wup.png" alt="Company Logo" class="w-full h-full object-contain">
+                            <img src="images/wup.png" alt="Wesleyan University-Philippines Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <p class="text-gray-600 text-xs md:text-sm lg:text-base">BSc Computer Science at Wesleyan
@@ -386,104 +171,91 @@
             </div>
         </div>
 
-        <!-- Useful Projects Section -->
         <div class="bg-transparent p-0 mt-8">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <h2 class="text-2xl font-bold text-white">useful projects</h2>
+                <h2 class="text-2xl font-bold text-gray-900">useful projects</h2>
                 <a href="cpp-rust-projects.html" class="mt-4 md:mt-0 inline-block px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-200">C++ & Rust Projects →</a>
             </div>
-            <div class="openai-projects-grid">
-                <!-- Video Lens -->
-                <div class="openai-card">
-                    <img src="images/retro/video-lens.png" alt="Video Lens" class="card-img" />
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/retro/video-lens.png" alt="Video Lens" class="card-img">
                     <div class="card-content">
                         <div class="card-title">Video Lens</div>
-                        <div class="card-desc long" id="desc-video-lens">I developed <a href="https://github.com/starkproj" target="_blank" class="card-link">Video Lens</a>, an AI web application because I was tired of endlessly scrubbing through videos for the right information. It leverages Natural Language Processing (NLP) and Computer Vision with deep learning foundation models to make life easier. Its four features—searching in video, transcription, summarization, and topic detection—ensure you find exactly what you need without breaking a sweat.</div>
-                        <a href="https://github.com/starkproj" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-video-lens">I developed <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="card-link">Video Lens</a>, an AI web application because I was tired of endlessly scrubbing through videos for the right information. It leverages Natural Language Processing (NLP) and Computer Vision with deep learning foundation models to make life easier. Its four features (searching in video, transcription, summarization, and topic detection) ensure you find exactly what you need without breaking a sweat.</div>
+                        <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
-                <!-- Pasig House Prices -->
-                <div class="openai-card">
-                    <img src="images/retro/house.png" alt="Pasig House Prices" class="card-img" />
+                <div class="project-card">
+                    <img src="images/retro/house.png" alt="Pasig House Prices" class="card-img">
                     <div class="card-content">
                         <div class="card-title">Pasig House Prices Prediction</div>
-                        <div class="card-desc long" id="desc-pasig">I created <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" class="card-link">Pasig House Prices Prediction</a> because window-shopping for houses in Pasig City made me wonder if I could predict the prices better than the ads. Using real estate data from Kaggle, I trained models with TensorFlow Decision Forests and Simple ML for Sheets, leveraging Gradient Boosted Trees as the backbone. To make it useful, I built a web app where users can input property details and instantly get an estimated price—because why not turn guessing into science?</div>
-                        <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-pasig">I created <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="card-link">Pasig House Prices Prediction</a> because window-shopping for houses in Pasig City made me wonder if I could predict the prices better than the ads. Using real estate data from Kaggle, I trained models with TensorFlow Decision Forests and Simple ML for Sheets, leveraging Gradient Boosted Trees as the backbone. To make it useful, I built a web app where users can input property details and instantly get an estimated price.</div>
+                        <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
-                <!-- Earthquake Visualization -->
-                <div class="openai-card">
-                    <img src="images/retro/earthquake.png" alt="Earthquake Visualization" class="card-img" />
+                <div class="project-card">
+                    <img src="images/retro/earthquake.png" alt="Earthquake Visualization" class="card-img">
                     <div class="card-content">
                         <div class="card-title">Earthquake Visualization</div>
-                        <div class="card-desc long" id="desc-earthquake">Okay, here's <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" class="card-link">Global Earthquake Data Visualization</a> because I wanted to see if the planet’s tantrums could fit on a single map. Using Python and Plotly, it fetches data from the United States Geological Survey, processes earthquake details like magnitude and location from a JSON file, and generates an interactive world map. Earthquakes are neatly categorized by their Richter scale magnitudes—because even chaos deserves a bit of order.</div>
-                        <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-earthquake">Okay, here's <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="card-link">Global Earthquake Data Visualization</a> because I wanted to see if the planet's tantrums could fit on a single map. Using Python and Plotly, it fetches data from the United States Geological Survey, processes earthquake details like magnitude and location from a JSON file, and generates an interactive world map. Earthquakes are neatly categorized by their Richter scale magnitudes.</div>
+                        <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
-                <!-- Image Colorizer -->
-                <div class="openai-card">
-                    <img src="images/retro/image-colorizer.png" alt="Image Colorizer" class="card-img zoomed-img" />
+                <div class="project-card">
+                    <img src="images/retro/image-colorizer.png" alt="Image Colorizer" class="card-img zoomed-img">
                     <div class="card-content">
                         <div class="card-title">Image Colorizer</div>
-                        <div class="card-desc long" id="desc-colorizer"><a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" class="card-link">Image Colorizer</a> takes black-and-white photos and asks, “What if history wasn’t so... gray?” Using DeOldify’s deep learning model, this desktop app lets you pick an image, slap some color on it, and save the results—because even your great-grandparents deserve to pop on Instagram.</div>
-                        <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-colorizer"><a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="card-link">Image Colorizer</a> takes black-and-white photos and asks, "What if history wasn't so gray?" Using DeOldify's deep learning model, this desktop app lets you pick an image, add color to it, and save the results.</div>
+                        <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
-                <!-- ISS Tracker -->
-                <div class="openai-card">
-                    <img src="images/retro/iss.png" alt="ISS Tracker" class="card-img" />
+                <div class="project-card">
+                    <img src="images/retro/iss.png" alt="ISS Tracker" class="card-img">
                     <div class="card-content">
                         <div class="card-title">ISS Tracker</div>
-                        <div class="card-desc long" id="desc-iss"><a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" class="card-link">International Space Station Tracker</a> lets you keep tabs on the ISS as it orbits Earth—because why not know when the space station is overhead? Using the Open Notify API, it tracks the ISS in real-time, so you can impress your friends with your space knowledge—no rocket required. HAHA!</div>
-                        <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-iss"><a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="card-link">International Space Station Tracker</a> lets you keep tabs on the ISS as it orbits Earth. Using the Open Notify API, it tracks the ISS in real-time, so you can see when the space station passes overhead.</div>
+                        <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
-                <!-- ECHO AI Chatbot -->
-                <div class="openai-card">
-                    <img src="images/echo-logo.png" alt="ECHO AI Chatbot" class="card-img" />
+                <div class="project-card">
+                    <img src="images/echo-logo.png" alt="ECHO AI Chatbot" class="card-img">
                     <div class="card-content">
                         <div class="card-title">ECHO AI Chatbot</div>
-                        <div class="card-desc long" id="desc-echo">In the age of AI, every good developer should know how to build their own chatbot—because who doesn’t want to have a conversation with a machine? <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" class="card-link">ECHO</a> is an AI chatbot built to offer helpful, creative, and surprisingly friendly responses. It’s a simple web app that uses the OpenAI API to generate human-like replies, so you can have a chat with a bot that’s almost too polite.</div>
-                        <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" class="card-link">View on GitHub</a>
+                        <div class="card-desc long" id="desc-echo">In the age of AI, every developer should know how to build their own chatbot. <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="card-link">ECHO</a> is an AI chatbot built to offer helpful, creative, and friendly responses using the OpenAI API.</div>
+                        <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Featured Writing Section -->
         <div class="bg-white rounded-lg shadow-lg p-4 md:p-8 mt-8">
             <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">featured writing</h2>
             <p class="text-gray-600 text-sm md:text-base mb-4">Here are some of my short blogs on Medium:</p>
             <div class="space-y-2">
                 <div>
                     <p class="text-gray-600 text-sm md:text-base">Feb 2022 - <a
-                            href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank"
+                            href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank" rel="noopener noreferrer"
                             class="text-blue-500 underline hover:underline">The Age of A.I.</a></p>
                 </div>
                 <div>
                     <p class="text-gray-600 text-sm md:text-base">Feb 2022 - <a
                             href="https://medium.com/@computeralph/path-to-a-free-self-taught-education-in-computer-science-9ee6a0b79fb1"
-                            target="_blank" class="text-blue-500 underline hover:underline">Path to a free self-taught
-                            education in
-                            Computer Science</a></p>
+                            target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Path to a free self-taught
+                            education in Computer Science</a></p>
                 </div>
-                <!-- Add more writing items as needed -->
             </div>
         </div>
 
-        <!-- Research Section -->
         <div class="bg-gray-200 rounded-lg shadow-lg p-4 md:p-8 mt-8">
             <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">research</h2>
             <div class="space-y-4">
-                <!-- Research Item -->
                 <div class="flex flex-col md:flex-row gap-4">
                     <div class="flex-grow border-l-4 border-gray-400 pl-4">
                         <div class="mb-2">
                             <p class="text-lg font-semibold text-sm md:text-base">
                                 <a href="https://www.researchgate.net/publication/379037487_Video_Content_Analysis_through_Computer_Vision_and_Natural_Language_Processing"
-                                    target="_blank" class="text-blue-500 underline hover:underline">Video Content
-                                    Analysis through
-                                    Computer Vision and Natural Language Processing</a>
+                                    target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Video Content
+                                    Analysis through Computer Vision and Natural Language Processing</a>
                                 <span class="text-green-500">2023</span>
                             </p>
                             <p class="text-red-700 text-sm md:text-base">Ralph Cajipe, Charles Santos, Kyle Español,
@@ -491,29 +263,9 @@
                         </div>
                     </div>
                 </div>
-                <!-- Add more research items as needed -->
             </div>
         </div>
-
     </div>
-    </div>
-    </div>
-
-    <script>
-        // Dark mode toggle based on system preference
-        (function() {
-            const body = document.getElementById('body');
-            function setDarkMode() {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    body.classList.add('dark-mode');
-                } else {
-                    body.classList.remove('dark-mode');
-                }
-            }
-            setDarkMode();
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setDarkMode);
-        })();
-    </script>
 </body>
 
 </html>
