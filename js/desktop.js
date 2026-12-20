@@ -2,10 +2,27 @@ import { physics, createSpringValue } from './physics.js';
 
 const windows = new Map();
 let zCounter = 20;
+let activeWindowId = null;
+
+function isMobileViewport() {
+    return window.innerWidth <= 820;
+}
+
+function getBounds() {
+    return {
+        maxX: Math.max(40, Math.floor(window.innerWidth * 0.34)),
+        maxY: Math.max(40, Math.floor(window.innerHeight * 0.3)),
+    };
+}
+
+function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+}
 
 function focusWindow(win) {
     zCounter += 1;
     win.style.zIndex = String(zCounter);
+    activeWindowId = win.id;
     for (const entry of windows.values()) {
         entry.el.classList.toggle('is-focused', entry.el === win);
     }
@@ -20,9 +37,18 @@ function updatePanelTabs() {
         if (!entry) {
             continue;
         }
-        const isOpen = !entry.el.hidden && !entry.minimized;
-        pill.classList.toggle('is-open', isOpen);
-        pill.classList.toggle('is-focused', isOpen && entry.el.classList.contains('is-focused'));
+        const visible = entry.isOpen && !entry.minimized;
+        pill.classList.toggle('is-open', visible);
+        pill.classList.toggle('is-focused', visible && entry.el.classList.contains('is-focused'));
+    }
+}
+
+function restoreFocusAfterClose(closedId) {
+    const trigger = document.querySelector(`.desktop-icon[data-open-window="${closedId}"]`)
+        || document.querySelector(`.panel-task[data-panel-window="${closedId}"]`)
+        || document.getElementById('apps-trigger');
+    if (trigger && typeof trigger.focus === 'function') {
+        trigger.focus();
     }
 }
 
@@ -30,12 +56,12 @@ function setupWindow(el) {
     const id = el.id;
     const state = {
         el,
+        isOpen: !el.hidden,
         minimized: false,
         maximized: false,
         x: 0,
         y: 0,
         scale: 1,
-        opacity: 1,
         springX: null,
         springY: null,
         springScale: null,
@@ -59,7 +85,6 @@ function setupWindow(el) {
         applyTransform();
     });
     state.springOpacity = createSpringValue(1, physics.effects.default, false, (v) => {
-        state.opacity = v;
         el.style.opacity = v.toFixed(4);
     });
 
@@ -78,7 +103,7 @@ function setupWindow(el) {
         let samples = [];
 
         titlebar.addEventListener('pointerdown', (event) => {
-            if (event.target.closest('button') || state.maximized || window.innerWidth <= 820) {
+            if (event.target.closest('button') || state.maximized || isMobileViewport()) {
                 return;
             }
             dragging = true;
@@ -88,12 +113,16 @@ function setupWindow(el) {
             originX = state.x;
             originY = state.y;
             samples = [{ x: event.clientX, y: event.clientY, t: performance.now() }];
-            titlebar.setPointerCapture(pointerId);
+            try {
+                titlebar.setPointerCapture(pointerId);
+            } catch (err) {
+                pointerId = null;
+            }
             focusWindow(el);
         });
 
         titlebar.addEventListener('pointermove', (event) => {
-            if (!dragging || event.pointerId !== pointerId) {
+            if (!dragging || (pointerId !== null && event.pointerId !== pointerId)) {
                 return;
             }
             const nextX = originX + (event.clientX - startX);
@@ -108,11 +137,23 @@ function setupWindow(el) {
         });
 
         function endDrag(event) {
-            if (!dragging || event.pointerId !== pointerId) {
+            if (!dragging) {
+                return;
+            }
+            if (pointerId !== null && event.pointerId !== pointerId) {
                 return;
             }
             dragging = false;
-            titlebar.releasePointerCapture(pointerId);
+            if (pointerId !== null) {
+                try {
+                    if (titlebar.hasPointerCapture(pointerId)) {
+                        titlebar.releasePointerCapture(pointerId);
+                    }
+                } catch (err) {
+                    pointerId = null;
+                }
+            }
+            pointerId = null;
 
             let vx = 0;
             let vy = 0;
@@ -124,10 +165,9 @@ function setupWindow(el) {
                 vy = (last.y - first.y) / dt;
             }
 
-            const maxX = Math.max(80, window.innerWidth * 0.36);
-            const maxY = Math.max(60, window.innerHeight * 0.32);
-            const projectedX = Math.min(maxX, Math.max(-maxX, state.x + vx * 0.08));
-            const projectedY = Math.min(maxY, Math.max(-maxY, state.y + vy * 0.08));
+            const bounds = getBounds();
+            const projectedX = clamp(state.x + vx * 0.08, -bounds.maxX, bounds.maxX);
+            const projectedY = clamp(state.y + vy * 0.08, -bounds.maxY, bounds.maxY);
 
             state.springX.to(projectedX, { preset: physics.spatial.slow, velocity: vx * 0.4 });
             state.springY.to(projectedY, { preset: physics.spatial.slow, velocity: vy * 0.4 });
@@ -153,6 +193,7 @@ export function openWindow(id) {
     if (!state) {
         return;
     }
+    state.isOpen = true;
     state.minimized = false;
     state.el.hidden = false;
     state.springScale.to(1, { preset: physics.spatial.default });
@@ -162,39 +203,54 @@ export function openWindow(id) {
 
 export function closeWindow(id) {
     const state = windows.get(id);
-    if (!state) {
+    if (!state || !state.isOpen) {
         return;
     }
+    const wasFocused = activeWindowId === id;
+    state.isOpen = false;
     state.minimized = false;
     state.springScale.to(0.94, { preset: physics.spatial.fast });
     state.springOpacity.to(0, {
         preset: physics.effects.fast,
         onComplete: () => {
-            state.el.hidden = true;
-            updatePanelTabs();
+            if (!state.isOpen) {
+                state.el.hidden = true;
+                updatePanelTabs();
+                if (wasFocused) {
+                    restoreFocusAfterClose(id);
+                }
+            }
         },
     });
+    updatePanelTabs();
 }
 
 export function minimizeWindow(id) {
     const state = windows.get(id);
-    if (!state) {
+    if (!state || !state.isOpen) {
         return;
     }
+    const wasFocused = activeWindowId === id;
     state.minimized = true;
     state.springScale.to(0.86, { preset: physics.spatial.fast });
     state.springOpacity.to(0, {
         preset: physics.effects.fast,
         onComplete: () => {
-            state.el.hidden = true;
-            updatePanelTabs();
+            if (state.minimized) {
+                state.el.hidden = true;
+                updatePanelTabs();
+                if (wasFocused) {
+                    restoreFocusAfterClose(id);
+                }
+            }
         },
     });
+    updatePanelTabs();
 }
 
 export function toggleMaximizeWindow(id) {
     const state = windows.get(id);
-    if (!state) {
+    if (!state || isMobileViewport()) {
         return;
     }
     state.maximized = !state.maximized;
@@ -204,6 +260,26 @@ export function toggleMaximizeWindow(id) {
     state.springScale.setImmediate(0.97);
     state.springScale.to(1, { preset: physics.spatial.slow });
     focusWindow(state.el);
+}
+
+function clampAllWindowsOnResize() {
+    const mobile = isMobileViewport();
+    const bounds = getBounds();
+    for (const state of windows.values()) {
+        if (mobile) {
+            state.maximized = false;
+            state.el.classList.remove('is-maximized');
+            state.springX.setImmediate(0);
+            state.springY.setImmediate(0);
+            continue;
+        }
+        const nextX = clamp(state.x, -bounds.maxX, bounds.maxX);
+        const nextY = clamp(state.y, -bounds.maxY, bounds.maxY);
+        if (nextX !== state.x || nextY !== state.y) {
+            state.springX.to(nextX, { preset: physics.spatial.default });
+            state.springY.to(nextY, { preset: physics.spatial.default });
+        }
+    }
 }
 
 function wireTactileGroup(selector) {
@@ -262,6 +338,33 @@ function wireTerminal() {
         output.scrollTop = output.scrollHeight;
     }
 
+    function printExternalLink(label, url) {
+        const line = document.createElement('div');
+        line.className = 'term-line term-line-ok';
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.textContent = `open ${label}: ${url}`;
+        line.appendChild(anchor);
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+    }
+
+    function openExternal(label, url) {
+        printExternalLink(label, url);
+        try {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+            return;
+        }
+    }
+
+    function setTheme(theme) {
+        window.dispatchEvent(new CustomEvent('kali:theme-change', { detail: { theme } }));
+        printLine(`switched to ${theme}`, 'term-line-ok');
+    }
+
     function runCommand(raw) {
         const cmd = raw.trim().toLowerCase();
         if (!cmd) {
@@ -305,35 +408,23 @@ function wireTerminal() {
             return;
         }
         if (cmd === 'theme dark' || cmd === 'theme kali-dark') {
-            document.documentElement.setAttribute('data-theme', 'kali-dark');
-            try {
-                window.localStorage.setItem('kali-theme', 'kali-dark');
-            } catch (err) {
-                return;
-            }
-            printLine('switched to kali-dark', 'term-line-ok');
+            setTheme('kali-dark');
             return;
         }
         if (cmd === 'theme light' || cmd === 'theme kali-light') {
-            document.documentElement.setAttribute('data-theme', 'kali-light');
-            try {
-                window.localStorage.setItem('kali-theme', 'kali-light');
-            } catch (err) {
-                return;
-            }
-            printLine('switched to kali-light', 'term-line-ok');
+            setTheme('kali-light');
             return;
         }
         if (cmd === 'github') {
-            window.open('https://github.com/ralphcajipe', '_blank', 'noopener,noreferrer');
+            openExternal('github', 'https://github.com/ralphcajipe');
             return;
         }
         if (cmd === 'linkedin') {
-            window.open('https://www.linkedin.com/in/ralphcajipe/', '_blank', 'noopener,noreferrer');
+            openExternal('linkedin', 'https://www.linkedin.com/in/ralphcajipe/');
             return;
         }
         if (cmd === 'email') {
-            window.open('mailto:ralphcajipe@gmail.com', '_blank', 'noopener,noreferrer');
+            openExternal('email', 'mailto:ralphcajipe@gmail.com');
             return;
         }
         printLine(`zsh: command not found: ${cmd}. try "help"`, 'term-line-err');
@@ -388,6 +479,27 @@ document.querySelectorAll('[data-panel-window]').forEach((pill) => {
         event.preventDefault();
         openWindow(pill.getAttribute('data-panel-window'));
     });
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') {
+        return;
+    }
+    const appMenu = document.getElementById('app-menu');
+    if (appMenu && (appMenu.matches(':popover-open') || appMenu.classList.contains(':popover-open'))) {
+        return;
+    }
+    if (activeWindowId && activeWindowId !== 'win-terminal' && activeWindowId !== 'win-systems') {
+        closeWindow(activeWindowId);
+    }
+});
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+    if (resizeTimer) {
+        window.clearTimeout(resizeTimer);
+    }
+    resizeTimer = window.setTimeout(clampAllWindowsOnResize, 60);
 });
 
 wireTactileGroup('.desktop-icon');

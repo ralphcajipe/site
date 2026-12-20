@@ -19,12 +19,16 @@
         return 'kali-dark';
     }
 
+    function syncThemeButtons(activeTheme) {
+        for (const btn of themeButtons) {
+            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === activeTheme));
+        }
+    }
+
     function applyTheme(theme, persist) {
         const next = THEMES.includes(theme) ? theme : 'kali-dark';
         root.setAttribute('data-theme', next);
-        for (const btn of themeButtons) {
-            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === next));
-        }
+        syncThemeButtons(next);
         if (persist) {
             try {
                 window.localStorage.setItem(STORAGE_KEY, next);
@@ -36,10 +40,25 @@
 
     applyTheme(preferredTheme(), false);
 
+    window.addEventListener('kali:theme-change', function (event) {
+        const next = event.detail && event.detail.theme;
+        if (THEMES.includes(next)) {
+            applyTheme(next, true);
+        }
+    });
+
     for (const btn of themeButtons) {
         btn.addEventListener('click', function () {
             applyTheme(btn.getAttribute('data-theme-choice'), true);
         });
+    }
+
+    function formatFallbackPht(now) {
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const pht = new Date(utcMs + 8 * 3600000);
+        const h = String(pht.getHours()).padStart(2, '0');
+        const m = String(pht.getMinutes()).padStart(2, '0');
+        return `${h}:${m} PHT`;
     }
 
     function updateClock() {
@@ -47,13 +66,17 @@
             return;
         }
         const now = new Date();
-        const formatter = new Intl.DateTimeFormat('en-PH', {
-            timeZone: 'Asia/Manila',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-        });
-        clockEl.textContent = formatter.format(now) + ' PHT';
+        try {
+            const formatter = new Intl.DateTimeFormat('en-PH', {
+                timeZone: 'Asia/Manila',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false,
+            });
+            clockEl.textContent = `${formatter.format(now)} PHT`;
+        } catch (err) {
+            clockEl.textContent = formatFallbackPht(now);
+        }
     }
 
     updateClock();
@@ -61,6 +84,12 @@
 
     if (menuBtn && appMenu) {
         const supportsInvoker = 'commandForElement' in HTMLButtonElement.prototype;
+
+        appMenu.addEventListener('toggle', function (event) {
+            const isOpen = event.newState === 'open';
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
         if (!supportsInvoker) {
             menuBtn.addEventListener('click', function () {
                 const isOpen = appMenu.matches(':popover-open') || appMenu.classList.contains(':popover-open');
@@ -68,8 +97,8 @@
                     appMenu.togglePopover();
                 } else {
                     appMenu.classList.toggle(':popover-open', !isOpen);
+                    menuBtn.setAttribute('aria-expanded', String(!isOpen));
                 }
-                menuBtn.setAttribute('aria-expanded', String(!isOpen));
             });
         }
 
@@ -80,8 +109,8 @@
                     appMenu.hidePopover();
                 } else {
                     appMenu.classList.remove(':popover-open');
+                    menuBtn.setAttribute('aria-expanded', 'false');
                 }
-                menuBtn.setAttribute('aria-expanded', 'false');
             }
         });
     }
