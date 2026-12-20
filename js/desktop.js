@@ -688,13 +688,9 @@ function wireDossiers() {
                 }
 
                 if (imgEl && emblemTarget) {
-                    if (imgSrc) {
-                        imgEl.src = imgSrc;
-                        imgEl.alt = imgAlt;
-                        imgEl.hidden = false;
-                        emblemTarget.hidden = true;
-                    } else {
+                    const showEmblem = () => {
                         imgEl.hidden = true;
+                        imgEl.onerror = null;
                         imgEl.removeAttribute('src');
                         const svg = tile.querySelector('svg');
                         if (svg) {
@@ -702,6 +698,16 @@ function wireDossiers() {
                             emblemTarget.replaceChildren(...[...svg.children].map((node) => node.cloneNode(true)));
                         }
                         emblemTarget.hidden = false;
+                    };
+
+                    if (imgSrc) {
+                        imgEl.onerror = showEmblem;
+                        imgEl.src = imgSrc;
+                        imgEl.alt = imgAlt;
+                        imgEl.hidden = false;
+                        emblemTarget.hidden = true;
+                    } else {
+                        showEmblem();
                     }
                 }
 

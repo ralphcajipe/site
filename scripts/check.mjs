@@ -372,6 +372,24 @@ function checkHtml(rel, content) {
     }
   }
 
+  const dataImgRegex = /\bdata-img="([^"]+)"/gi;
+  let dataImgMatch;
+  while ((dataImgMatch = dataImgRegex.exec(content)) !== null) {
+    const imgUrl = dataImgMatch[1];
+    if (isLocalRef(imgUrl)) {
+      const targetPath = path.join(ROOT, imgUrl.split('#')[0].split('?')[0]);
+      if (!fs.existsSync(targetPath)) {
+        report(
+          'data-img-exists',
+          rel,
+          lineOf(content, dataImgMatch.index),
+          `Dossier data-img "${imgUrl}" does not exist.`,
+          'Fix the data-img path or add the missing image file.'
+        );
+      }
+    }
+  }
+
   const refRegex = /<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+)"/gi;
   let refMatch;
   while ((refMatch = refRegex.exec(content)) !== null) {
