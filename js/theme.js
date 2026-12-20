@@ -74,8 +74,8 @@
         }
 
         appMenu.addEventListener('click', function (event) {
-            const link = event.target.closest('a[href^="#"]');
-            if (link) {
+            const action = event.target.closest('[data-open-window], a[href^="#"]');
+            if (action) {
                 if (typeof appMenu.hidePopover === 'function') {
                     appMenu.hidePopover();
                 } else {

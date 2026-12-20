@@ -153,6 +153,20 @@ function checkDirectoryBoundaries(rel, ext) {
   }
 }
 
+function checkCssEasing(rel, content) {
+  const regex = /\b(ease-in-out|ease-in|ease-out|ease|cubic-bezier\s*\()/gi;
+  let match;
+  while ((match = regex.exec(content)) !== null) {
+    report(
+      'no-fixed-easing',
+      rel,
+      lineOf(content, match.index),
+      `Fixed-duration easing "${match[0]}" found in CSS.`,
+      'Drive interactive motion with js/physics.js springs (no ease or cubic-bezier transitions).'
+    );
+  }
+}
+
 function checkDevServerUrls(rel, content) {
   const regex = /(localhost|127\.0\.0\.1|\[::1\]:|@vite\/client)/gi;
   let match;
@@ -385,6 +399,9 @@ for (const fullPath of files) {
     checkNoComments(rel, content, ext);
     if (rel !== 'scripts/check.mjs') {
       checkDevServerUrls(rel, content);
+    }
+    if (ext === '.css') {
+      checkCssEasing(rel, content);
     }
     if (ext === '.html') {
       checkHtml(rel, content);

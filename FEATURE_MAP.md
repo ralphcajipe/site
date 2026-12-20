@@ -1,29 +1,29 @@
 # Feature Map
 
-Shared vocabulary for humans and AI agents describing `https://ralphcajipe.github.io/site/` (Kali Linux Xfce desktop interface) and how to prove it works.
+Shared vocabulary for humans and AI agents describing `https://ralphcajipe.github.io/site/` (authentic `100vh` Kali Linux Xfce desktop with spring physics).
 
 ## Pages
 
-| Page | Path | Kali Desktop Metaphor |
+| Workspace | Path | Purpose |
 | :--- | :--- | :--- |
-| Home (`1: home`) | `index.html` | `QTerminal` (`whoami && cat about.txt`), `journalctl --unit=career.service`, `Thunar` (`~/projects/featured`), `ls ~/certifications`, `writing.md` (Mousepad), `research_2023.pdf` (Atril) |
-| Systems (`2: systems`) | `cpp-rust-projects.html` | `Thunar` (`~/projects/systems`) with `Back` / `Up` toolbar navigation and 5 systems & AI project cards |
+| `1` (home) | `index.html` | `100vh` Kali desktop with **only `QTerminal` open on load**, left desktop icons, and toggleable windows (`shipped/`, `log.txt`, `notes.md`) |
+| `2` (systems) | `cpp-rust-projects.html` | Companion `Thunar` window for C++, Rust, Node.js, and AI systems work |
 
-## User Flows & Expected States
+## Interactive Flows
 
-- **Top `xfce4-panel` (both pages)**: Fixed top bar with `Applications` popover menu (`commandfor="app-menu" command="toggle-popover"`), workspace switcher (`1: home`, `2: systems`), section jump links, `eth0: up`, and live `PHT` (`Asia/Manila`) 24-hour clock.
-- **Theme Switcher (`Kali-Dark` / `Kali-Light`)**: Inside `Applications` menu; defaults to `Kali-Dark`, persists in `localStorage`, updates `aria-pressed`.
-- **QTerminal (`index.html#terminal-whoami`)**: Monochrome portrait (`images/profile-bw.png`), two-line Kali Zsh prompt, verbatim About statement, role/stack/location specs, and external links.
-- **Career Log (`index.html#experience-log`)**: All 7 verified LinkedIn roles (`MoreInLaw`, `Paynamics`, `DOST-ASTI` + ROAMER gallery, `Invisible Hand Inc.`, `GDSC FEU Tech`, `Omdena`, `AIA Philippines`) plus 2 degrees (`FEU Tech`, `WUP`).
-- **Thunar Featured Projects (`index.html#thunar-projects`)**: Places sidebar + 7 project cards (including `Ginhawa AI`).
-- **Certifications (`index.html#certifications`)**: 10 verified credentials linked directly to certificate URLs.
-- **Mousepad & Atril (`index.html#writing-research`)**: Dual windows for Medium writing and 2023 ResearchGate paper.
+- **Top `xfce4-panel`**: `Applications` popover (`commandfor="app-menu" command="toggle-popover"`), workspace switcher (`1` / `2`), active window tabs, `eth0: up`, live 24-hour `PHT` clock.
+- **Spring Physics (`js/physics.js`)**: Pure `requestAnimationFrame` harmonic oscillator driving Spatial (`fast`, `default`, `slow`) and critically damped Effects (`fast`, `default`, `slow`) springs with zero CSS `ease`/`cubic-bezier` curves (`no-fixed-easing` rule in `scripts/check.mjs`).
+- **Window Controls (`xfwm4`)**: Flat `_` (minimize), `□` (maximize/restore FLIP), `×` (close), plus title-bar pointer dragging with release velocity conservation.
+- **Tactile Press & Neighbor Nudge**: Desktop icons and panel tabs compress via `spatial.fast` and nudge adjacent siblings on press.
+- **Interactive `QTerminal`**: Supports `help`, `whoami`, `ls`, `shipped`, `systems`, `log`, `notes`, `theme dark`, `theme light`, `github`, `linkedin`, `email`, and `clear`.
+- **Reduced Motion**: `prefers-reduced-motion: reduce` switches spatial springs to critically damped / instant transitions.
 
 ## Proof That a Change Works
 
-1. `node scripts/check.mjs` exits `0`.
-2. `node scripts/verify-server.mjs --smoke` exits `0` (all pages and local assets return HTTP `200` with expected MIME types).
-3. Browser check against `node scripts/verify-server.mjs`:
-   - Zero console errors and zero 404 network requests.
-   - `Applications` menu opens/closes cleanly via click, Escape, and outside click.
-   - Both `Kali-Dark` and `Kali-Light` render legibly on desktop (`1440x900`) and mobile (`390x844`).
+1. `node scripts/check.mjs` exits `0` (including `no-fixed-easing`).
+2. `node scripts/verify-server.mjs --smoke` exits `0`.
+3. Browser check at `http://127.0.0.1:8080`:
+   - Landing screen shows clean Kali desktop + icons + **only 1 focused `QTerminal` window**.
+   - Dragging a window title bar conserves momentum smoothly on release.
+   - Clicking `shipped`, `log.txt`, `notes.md`, or typing commands in `QTerminal` opens windows smoothly; `_`, `□`, `×` work cleanly.
+   - Zero console errors, zero 404s, crisp desktop (`1440x900`) and mobile (`390x844`) layouts.
