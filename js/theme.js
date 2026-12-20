@@ -100,16 +100,30 @@
             });
         }
 
-        appMenu.addEventListener('click', function (event) {
-            const action = event.target.closest('[data-open-window], a[href^="#"]');
-            if (action) {
-                if (typeof appMenu.hidePopover === 'function') {
-                    appMenu.hidePopover();
-                } else {
+        function closeMenu() {
+            if (typeof appMenu.hidePopover === 'function') {
+                try {
+                    if (appMenu.matches(':popover-open')) {
+                        appMenu.hidePopover();
+                    }
+                } catch (err) {
                     appMenu.classList.remove(':popover-open');
-                    menuBtn.setAttribute('aria-expanded', 'false');
                 }
+            } else {
+                appMenu.classList.remove(':popover-open');
+                menuBtn.setAttribute('aria-expanded', 'false');
             }
-        });
+        }
+
+        appMenu.addEventListener(
+            'click',
+            function (event) {
+                const action = event.target.closest('[data-open-window], [data-theme-choice], a[href^="#"]');
+                if (action) {
+                    closeMenu();
+                }
+            },
+            true
+        );
     }
 })();

@@ -298,6 +298,11 @@ a:hover {
     color: var(--kali-text);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
     overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+#app-menu::backdrop {
+    background: transparent;
 }
 
 @supports not selector(:popover-open) {
