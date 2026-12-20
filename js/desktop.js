@@ -443,8 +443,8 @@ export function openWindow(id) {
                 other.isOpen = false;
                 other.minimized = false;
                 other.el.hidden = true;
-                other.springScale.setImmediate(0.98);
-                other.springOpacity.setImmediate(0);
+                other.springScale.setImmediate(1);
+                other.springOpacity.setImmediate(1);
             }
         }
         state.springX.setImmediate(0);
@@ -452,10 +452,17 @@ export function openWindow(id) {
         clearSnapClasses(state);
         state.el.style.width = '';
         state.el.style.height = '';
+        state.isOpen = true;
+        state.minimized = false;
+        state.el.hidden = false;
+        state.springScale.setImmediate(1);
+        state.springOpacity.setImmediate(1);
         const scroller = state.el.querySelector('.window-scroll, .terminal-body');
         if (scroller) {
             scroller.scrollTop = 0;
         }
+        focusWindow(state.el);
+        return;
     }
     state.isOpen = true;
     state.minimized = false;
@@ -543,9 +550,17 @@ export function toggleMaximizeWindow(id) {
     applySnapState(state, 'top');
 }
 
+let lastShellMode = getShellMode();
+
 function clampAllWindowsOnResize() {
+    const nextMode = getShellMode();
+    const modeChanged = nextMode !== lastShellMode;
+    lastShellMode = nextMode;
     syncShellAttribute();
-    const singleApp = isSingleAppShell();
+    const singleApp = nextMode !== 'desktop';
+    if (singleApp && !modeChanged) {
+        return;
+    }
     setSnapPreview(null);
     for (const state of windows.values()) {
         if (singleApp) {
@@ -660,12 +675,15 @@ function wireTerminal() {
 
     function scrollTerminalToBottom() {
         window.requestAnimationFrame(() => {
+            if (isSingleAppShell()) {
+                if (terminalBody) {
+                    terminalBody.scrollTop = terminalBody.scrollHeight;
+                }
+                return;
+            }
             output.scrollTop = output.scrollHeight;
             if (terminalBody) {
                 terminalBody.scrollTop = terminalBody.scrollHeight;
-            }
-            if (typeof form.scrollIntoView === 'function') {
-                form.scrollIntoView({ block: 'nearest' });
             }
         });
     }

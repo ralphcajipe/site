@@ -63,7 +63,7 @@
     --kali-icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
     @view-transition {
         navigation: auto;
     }
@@ -1374,6 +1374,20 @@ a:hover {
         max-height: 100%;
     }
 
+    .kali-window,
+    .terminal-body,
+    .dossier-shell {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .terminal-output {
+        flex: 0 0 auto;
+        min-height: 0;
+        overflow-y: visible;
+        padding-right: 0;
+    }
+
     .xfwm-titlebar {
         cursor: default;
         height: 36px;
@@ -1443,35 +1457,55 @@ a:hover {
         border: 0;
         border-radius: 0;
         box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .terminal-body,
+    .dossier-shell,
+    .mobile-dock {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
     }
 
     .xfwm-titlebar {
         cursor: default;
-        height: 36px;
-        padding: 0 14px;
+        height: 34px;
+        padding: 0 12px;
+    }
+
+    .neofetch-strip {
+        gap: 8px;
+        margin-bottom: 10px;
+        padding: 5px 8px;
+        font-size: 11px;
     }
 
     .whoami-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 76px 1fr;
         gap: 12px;
-        text-align: center;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 10px;
     }
 
     .profile-avatar {
-        width: 112px;
-        height: 112px;
+        width: 76px;
+        height: 76px;
     }
 
     .profile-name {
-        font-size: 21px;
+        font-size: 18px;
+        margin-bottom: 4px;
     }
 
     .profile-about {
-        font-size: 13px;
+        font-size: 12.5px;
+        line-height: 1.42;
     }
 
     .chip-row {
-        justify-content: center;
+        display: none;
     }
 
     .kali-btn {
@@ -1480,9 +1514,17 @@ a:hover {
     }
 
     .terminal-body {
-        padding: 14px;
+        padding: 12px 14px;
         font-size: 12px;
         word-break: break-word;
+    }
+
+    .terminal-output {
+        flex: 0 0 auto;
+        min-height: 0;
+        overflow-y: visible;
+        padding-right: 0;
+        margin-bottom: 8px;
     }
 
     .terminal-input {
