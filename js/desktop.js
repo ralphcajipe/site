@@ -370,7 +370,7 @@ function wireTerminal() {
         if (!cmd) {
             return;
         }
-        printLine(`└─$ ${raw.trim()}`, 'term-line-cmd');
+        printLine(`ralph@kali:~# ${raw.trim()}`, 'term-line-cmd');
 
         if (cmd === 'help') {
             printLine('commands: whoami, ls, shipped, systems, log, notes, theme dark, theme light, github, linkedin, email, clear', 'term-line-muted');
