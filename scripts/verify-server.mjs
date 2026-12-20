@@ -31,8 +31,16 @@ function createServer() {
     }
     fs.readFile(filePath, (err, data) => {
       if (err) {
-        res.writeHead(404);
-        res.end('Not Found');
+        const notFoundPath = path.join(ROOT, '404.html');
+        fs.readFile(notFoundPath, (nfErr, nfData) => {
+          if (nfErr) {
+            res.writeHead(404);
+            res.end('Not Found');
+            return;
+          }
+          res.writeHead(404, { 'Content-Type': MIME_TYPES['.html'] });
+          res.end(nfData);
+        });
         return;
       }
       const ext = path.extname(filePath).toLowerCase();
