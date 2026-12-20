@@ -63,6 +63,12 @@
     --kali-icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
 *,
 *::before,
 *::after {
@@ -164,8 +170,29 @@ a:hover {
 }
 
 .panel-apps-btn {
-    border-right: 1px solid #1f242c;
-    padding: 0 12px;
+    margin: 3px 6px 3px 4px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    color: #f9fafb;
+}
+
+.panel-apps-btn:hover {
+    border-color: rgba(255, 255, 255, 0.48);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+}
+
+.panel-apps-btn[aria-expanded="true"] {
+    border-color: var(--kali-accent);
+    background: rgba(217, 83, 79, 0.22);
+}
+
+.apps-caret {
+    font-size: 9px;
+    opacity: 0.85;
+    margin-left: 1px;
 }
 
 .kali-badge-svg {

@@ -419,13 +419,11 @@ function setupWindow(el) {
     }
 
     if (el.hidden) {
-        state.springScale.setImmediate(0.94);
+        state.springScale.setImmediate(0.96);
         state.springOpacity.setImmediate(0);
     } else {
-        state.springScale.setImmediate(0.95);
-        state.springOpacity.setImmediate(0);
-        state.springScale.to(1, { preset: physics.spatial.default });
-        state.springOpacity.to(1, { preset: physics.effects.default });
+        state.springScale.setImmediate(1);
+        state.springOpacity.setImmediate(1);
     }
 }
 
