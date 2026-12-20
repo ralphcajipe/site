@@ -656,12 +656,26 @@ function wireTerminal() {
         return prefix;
     }
 
+    const terminalBody = form.closest('.terminal-body');
+
+    function scrollTerminalToBottom() {
+        window.requestAnimationFrame(() => {
+            output.scrollTop = output.scrollHeight;
+            if (terminalBody) {
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+            if (typeof form.scrollIntoView === 'function') {
+                form.scrollIntoView({ block: 'nearest' });
+            }
+        });
+    }
+
     function printLine(text, className) {
         const line = document.createElement('div');
         line.className = className ? `term-line ${className}` : 'term-line';
         line.textContent = text;
         output.appendChild(line);
-        output.scrollTop = output.scrollHeight;
+        scrollTerminalToBottom();
     }
 
     function printExternalLink(label, url) {
@@ -674,7 +688,7 @@ function wireTerminal() {
         anchor.textContent = `open ${label}: ${url}`;
         line.appendChild(anchor);
         output.appendChild(line);
-        output.scrollTop = output.scrollHeight;
+        scrollTerminalToBottom();
     }
 
     function openExternal(label, url) {
@@ -821,6 +835,23 @@ function wireTerminal() {
             input.value = historyIndex < history.length ? history[historyIndex] : '';
         }
     });
+
+    input.addEventListener('focus', () => {
+        scrollTerminalToBottom();
+    });
+
+    if (terminalBody) {
+        terminalBody.addEventListener('click', (event) => {
+            if (event.target.closest('a, button, input')) {
+                return;
+            }
+            const selection = window.getSelection ? window.getSelection() : null;
+            if (selection && selection.toString().length > 0) {
+                return;
+            }
+            input.focus();
+        });
+    }
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();

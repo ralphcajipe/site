@@ -882,12 +882,15 @@ a:hover {
 
 .terminal-output {
     flex: 1 1 auto;
-    min-height: 60px;
+    min-height: 112px;
     max-height: none;
     overflow-y: auto;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 12px;
-    padding-right: 4px;
+    line-height: 1.55;
+    padding-right: 6px;
+    overflow-wrap: anywhere;
+    -webkit-overflow-scrolling: touch;
 }
 
 .terminal-body,
@@ -923,8 +926,18 @@ a:hover {
     background: var(--kali-border-focused);
 }
 
+.term-line {
+    padding: 1px 0;
+}
+
 .term-line-cmd {
-    color: #e6edf3;
+    color: #f3f4f6;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.term-line-cmd:first-child {
+    margin-top: 0;
 }
 
 .term-line-muted {
