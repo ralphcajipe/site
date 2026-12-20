@@ -392,6 +392,7 @@ a:hover {
     height: 100vh;
     padding-top: 30px;
     overflow: hidden;
+    contain: layout style;
     background:
         radial-gradient(ellipse at 65% 42%, var(--kali-wallpaper-b) 0%, var(--kali-wallpaper-c) 48%, var(--kali-wallpaper-a) 100%);
 }
@@ -507,6 +508,7 @@ a:hover {
         0 22px 54px rgba(0, 0, 0, 0.62);
     overflow: hidden;
     pointer-events: auto;
+    contain: layout style;
     will-change: transform, opacity;
 }
 
