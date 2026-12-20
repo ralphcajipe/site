@@ -80,7 +80,7 @@ body {
     color: var(--kali-text);
     background-color: var(--kali-wallpaper-a);
     -webkit-font-smoothing: antialiased;
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2l18 12.5-7.6 1.5L17.2 25l-3.4 1.4-3.7-9L3 22V2z' fill='%230a0c10' stroke='%23f8fafc' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M5.5 6.2l9.5 6.8-4.5 1.1L12.8 20' fill='none' stroke='%2350fa7b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, default;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L18 13.2l-6.6.8 2.8 6.4-2.5 1.1-2.8-6.4L4 19.2V2.5z' fill='%230d1117' stroke='%23f8fafc' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, default;
 }
 
 a,
@@ -90,11 +90,11 @@ button,
 .dossier-tile,
 .panel-task,
 .workspace-pill {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='11' cy='11' r='7.5' fill='rgba(8,10,14,0.45)' stroke='%2350fa7b' stroke-width='1.6'/%3E%3Cpath d='M11 1.5v5M11 15.5v5M1.5 11h5M15.5 11h5' stroke='%2338bdf8' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11' r='2' fill='%2350fa7b'/%3E%3C/svg%3E") 11 11, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5L18 13.2l-6.6.8 2.8 6.4-2.5 1.1-2.8-6.4L4 19.2V2.5z' fill='%23f8fafc' stroke='%230d1117' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
 }
 
 input[type="text"] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28' viewBox='0 0 20 28'%3E%3Cpath d='M6 3h8M10 3v22M6 25h8' stroke='%2350fa7b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 10 14, text;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M5 3h6M8 3v18M5 21h6' stroke='%23f8fafc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M5 3h6M8 3v18M5 21h6' stroke='%230d1117' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E") 8 12, text;
 }
 
 a {
@@ -718,6 +718,10 @@ a:hover {
 }
 
 .terminal-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     background:
         linear-gradient(155deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 40%),
         var(--kali-terminal-bg);
@@ -850,7 +854,9 @@ a:hover {
 }
 
 .terminal-output {
-    max-height: 120px;
+    flex: 1 1 auto;
+    min-height: 60px;
+    max-height: none;
     overflow-y: auto;
     margin-bottom: 6px;
     font-size: 12px;
@@ -928,6 +934,8 @@ a:hover {
 }
 
 .window-scroll {
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     background: var(--kali-surface);
 }
