@@ -429,8 +429,8 @@ a:hover {
 
 .window-stage {
     position: relative;
-    height: calc(100vh - 30px);
-    padding: 18px 24px 24px 112px;
+    height: calc(100vh - 28px);
+    padding: 12px 12px 12px 80px;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -8,11 +8,37 @@ function isMobileViewport() {
     return window.innerWidth <= 820;
 }
 
-function getBounds() {
+const TOP_BAR_HEIGHT = 28;
+const DOCK_WIDTH = 68;
+const EDGE_MARGIN = 12;
+
+function getBounds(el) {
+    const winW = el ? el.offsetWidth : 0;
+    const winH = el ? el.offsetHeight : 0;
+    const stageCenterX = DOCK_WIDTH + (window.innerWidth - DOCK_WIDTH) / 2;
+    const stageCenterY = TOP_BAR_HEIGHT + (window.innerHeight - TOP_BAR_HEIGHT) / 2;
+    const halfW = winW / 2;
+    const halfH = winH / 2;
+    const minX = DOCK_WIDTH + EDGE_MARGIN + halfW - stageCenterX;
+    const maxX = window.innerWidth - EDGE_MARGIN - halfW - stageCenterX;
+    const minY = TOP_BAR_HEIGHT + EDGE_MARGIN + halfH - stageCenterY;
+    const maxY = window.innerHeight - EDGE_MARGIN - halfH - stageCenterY;
     return {
-        maxX: Math.max(40, Math.floor(window.innerWidth * 0.34)),
-        maxY: Math.max(40, Math.floor(window.innerHeight * 0.3)),
+        minX: Math.min(minX, 0),
+        maxX: Math.max(maxX, 0),
+        minY: Math.min(minY, 0),
+        maxY: Math.max(maxY, 0),
     };
+}
+
+function rubberBand(value, min, max) {
+    if (value < min) {
+        return min - (min - value) * 0.22;
+    }
+    if (value > max) {
+        return max + (value - max) * 0.22;
+    }
+    return value;
 }
 
 function clamp(value, min, max) {
@@ -125,8 +151,11 @@ function setupWindow(el) {
             if (!dragging || (pointerId !== null && event.pointerId !== pointerId)) {
                 return;
             }
-            const nextX = originX + (event.clientX - startX);
-            const nextY = originY + (event.clientY - startY);
+            const rawX = originX + (event.clientX - startX);
+            const rawY = originY + (event.clientY - startY);
+            const bounds = getBounds(el);
+            const nextX = rubberBand(rawX, bounds.minX, bounds.maxX);
+            const nextY = rubberBand(rawY, bounds.minY, bounds.maxY);
             state.springX.setImmediate(nextX);
             state.springY.setImmediate(nextY);
             const now = performance.now();
@@ -165,9 +194,9 @@ function setupWindow(el) {
                 vy = (last.y - first.y) / dt;
             }
 
-            const bounds = getBounds();
-            const projectedX = clamp(state.x + vx * 0.08, -bounds.maxX, bounds.maxX);
-            const projectedY = clamp(state.y + vy * 0.08, -bounds.maxY, bounds.maxY);
+            const bounds = getBounds(el);
+            const projectedX = clamp(state.x + vx * 0.08, bounds.minX, bounds.maxX);
+            const projectedY = clamp(state.y + vy * 0.08, bounds.minY, bounds.maxY);
 
             state.springX.to(projectedX, { preset: physics.spatial.slow, velocity: vx * 0.4 });
             state.springY.to(projectedY, { preset: physics.spatial.slow, velocity: vy * 0.4 });
@@ -264,7 +293,6 @@ export function toggleMaximizeWindow(id) {
 
 function clampAllWindowsOnResize() {
     const mobile = isMobileViewport();
-    const bounds = getBounds();
     for (const state of windows.values()) {
         if (mobile) {
             state.maximized = false;
@@ -273,8 +301,9 @@ function clampAllWindowsOnResize() {
             state.springY.setImmediate(0);
             continue;
         }
-        const nextX = clamp(state.x, -bounds.maxX, bounds.maxX);
-        const nextY = clamp(state.y, -bounds.maxY, bounds.maxY);
+        const bounds = getBounds(state.el);
+        const nextX = clamp(state.x, bounds.minX, bounds.maxX);
+        const nextY = clamp(state.y, bounds.minY, bounds.maxY);
         if (nextX !== state.x || nextY !== state.y) {
             state.springX.to(nextX, { preset: physics.spatial.default });
             state.springY.to(nextY, { preset: physics.spatial.default });
