@@ -1,271 +1,338 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="silver">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ralph Cajipe</title>
+    <title>Ralph Cajipe - Workstation XP</title>
     <link rel="icon" href="images/2by2.ico" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles/site.css">
     <script src="js/theme.js" defer></script>
 </head>
 
-<body class="antialiased bg-gray-100 flex items-center justify-center min-h-screen p-4" id="body">
-    <div class="w-full max-w-4xl bg-white rounded-lg shadow-lg p-8">
-        <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
-            <div class="w-48 h-48 overflow-hidden rounded-full">
-                <img src="images/ralfumi.jpg" alt="Profile Picture" class="w-full h-full object-cover">
-            </div>
-
-            <div class="text-center md:text-left">
-                <h1 class="text-4xl font-bold text-gray-900 mb-2">Ralph Cajipe</h1>
-                <p class="text-xl text-gray-600 italic mb-4">I develop Web, AI, Machine Learning software, deploying
-                    them to production.
-                </p>
-
-                <div class="flex gap-4 justify-center md:justify-start mt-2">
-                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"
-                            class="w-6 h-6 social-icon-svg">
-                    </a>
-                    <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
-                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub"
-                            class="w-6 h-6 social-icon-svg">
-                    </a>
-                    <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center w-10 h-10 rounded-full social-link shadow hover:shadow-lg transition border border-gray-300 hover:border-green-400">
-                        <svg class="w-6 h-6 email-icon-svg" fill="none" stroke-width="2" viewBox="0 0 24 24">
-                            <rect width="20" height="16" x="2" y="4" rx="2" />
-                            <path d="M22 6.5 12 13 2 6.5" />
-                        </svg>
-                    </a>
+<body id="body">
+    <main class="desktop-shell">
+        <section class="xp-window" id="system-properties" aria-labelledby="title-system">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <span class="xp-title-badge" aria-hidden="true">PC</span>
+                    <h1 id="title-system">System Properties - ralph.sys</h1>
+                </div>
+                <div class="xp-window-controls" aria-hidden="true">
+                    <span class="xp-ctrl">_</span>
+                    <span class="xp-ctrl">□</span>
+                    <span class="xp-ctrl xp-ctrl-close">X</span>
                 </div>
             </div>
-        </div>
-
-        <div class="space-y-4">
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2025-Present</div>
-                <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="flex items-center">
-                            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center">
-                                <svg class="w-8 h-8 text-gray-400 animate-spin" xmlns="http://www.w3.org/2000/svg"
-                                    fill="none" viewBox="0 0 24 24">
-                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                        stroke-width="4"></circle>
-                                    <path class="opacity-75" fill="currentColor"
-                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                    </path>
-                                </svg>
+            <div class="xp-body">
+                <div class="sys-props">
+                    <div class="avatar-frame">
+                        <img src="images/ralfumi.jpg" alt="Ralph Cajipe profile picture">
+                    </div>
+                    <div>
+                        <p class="sys-heading">Ralph Cajipe</p>
+                        <p class="sys-tagline">I develop Web, AI, Machine Learning software, deploying them to production.</p>
+                        <div class="spec-grid">
+                            <div>
+                                <span class="spec-label">System</span>
+                                <span>Software Engineer</span>
+                            </div>
+                            <div>
+                                <span class="spec-label">Stack</span>
+                                <span>Web, AI/ML, C++, Rust, Node.js, Python</span>
+                            </div>
+                            <div>
+                                <span class="spec-label">Location</span>
+                                <span>Philippines (PHT / UTC+8)</span>
                             </div>
                         </div>
-                        <div>
-                            <p class="text-gray-600 text-xs md:text-sm lg:text-base">Software Engineer
-                            </p>
+                        <div class="action-row">
+                            <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="xp-btn">LinkedIn</a>
+                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="xp-btn">GitHub</a>
+                            <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="xp-btn">Email</a>
+                            <a href="cpp-rust-projects.html" class="xp-btn xp-btn-accent">Open C:\Projects\Systems\</a>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="xp-statusbar">
+                <span>Status: Ready</span>
+                <span>Late-XP Shell (Silver / Royale / Olive / Zune / Noir)</span>
+            </div>
+        </section>
 
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2024</div>
-                <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/DOST-ASTI-Logo-RGB.png" alt="DOST-ASTI Logo"
-                                class="w-full h-full object-contain">
+        <section class="xp-window" id="event-viewer" aria-labelledby="title-timeline">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <span class="xp-title-badge" aria-hidden="true">EV</span>
+                    <h2 id="title-timeline">Event Viewer - Career &amp; Education Log</h2>
+                </div>
+                <div class="xp-window-controls" aria-hidden="true">
+                    <span class="xp-ctrl">_</span>
+                    <span class="xp-ctrl">□</span>
+                    <span class="xp-ctrl xp-ctrl-close">X</span>
+                </div>
+            </div>
+            <div class="xp-body">
+                <div class="event-list">
+                    <article class="event-row">
+                        <div class="event-date">2025-Present</div>
+                        <div class="event-logo-placeholder" aria-hidden="true">SE</div>
+                        <div class="event-copy">
+                            <p><strong>Software Engineer</strong></p>
                         </div>
-                        <div>
-                            <p class="text-gray-600 text-xs md:text-sm lg:text-base">I was an Artificial Intelligence
-                                Intern for Philippines' <a href="https://asti.dost.gov.ph/" target="_blank" rel="noopener noreferrer"
-                                    class="text-blue-500 underline hover:underline">Department of Science and Technology
-                                    - Advanced Science and Technology Institute</a>, where I contributed to the Research
-                                and Development Division's <a href="https://youtu.be/nD-Ttj9jy5c?si=9KarBaHhgjyzvm3M"
-                                    target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Project ROAMER
-                                    (Robot for Optimized
-                                    and Autonomous Mission-Enhancement Response)</a>. This involved developing a smart
-                                robot capable of detecting banana plant diseases. This includes in-house data labeling,
-                                neural network training, the science of making it work, and deployment in production
-                                running on our AI supercomputer. Today, it aims to advance agricultural diagnostics,
-                                supporting farmers with early disease detection for healthier crops.</p>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="event-date">2024</div>
+                        <img src="images/DOST-ASTI-Logo-RGB.png" alt="DOST-ASTI Logo" class="event-logo">
+                        <div class="event-copy">
+                            <p>I was an Artificial Intelligence Intern for Philippines' <a href="https://asti.dost.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Science and Technology - Advanced Science and Technology Institute</a>, where I contributed to the Research and Development Division's <a href="https://youtu.be/nD-Ttj9jy5c?si=9KarBaHhgjyzvm3M" target="_blank" rel="noopener noreferrer">Project ROAMER (Robot for Optimized and Autonomous Mission-Enhancement Response)</a>. This involved developing a smart robot capable of detecting banana plant diseases. This includes in-house data labeling, neural network training, the science of making it work, and deployment in production running on our AI supercomputer. Today, it aims to advance agricultural diagnostics, supporting farmers with early disease detection for healthier crops.</p>
+                            <div class="event-gallery">
+                                <img src="images/roamer-ralph.jpg" alt="Ralph with Project ROAMER">
+                                <div class="event-gallery-sub">
+                                    <img src="images/banana-disease.png" alt="Banana disease detection">
+                                    <img src="images/ppt.png" alt="Project ROAMER presentation">
+                                    <img src="images/yolo.png" alt="YOLO model output" class="event-gallery-wide">
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="event-date">2023-2024</div>
+                        <img src="images/invisible.png" alt="Invisible Hand Inc. Logo" class="event-logo">
+                        <div class="event-copy">
+                            <p>I was a Web Developer Intern at <a href="https://www.facebook.com/invisiblehandinc" target="_blank" rel="noopener noreferrer">Invisible Hand Inc.</a>, where I developed and maintained a web application called <a href="https://talacargosolutions.com/one-crystal" target="_blank" rel="noopener noreferrer">One Crystal Logistics</a>. Think of it like a delivery tracking system, but for businesses importing goods from other countries. Today, it helps them handle paperwork and transportation so their shipments get approved and released by the government's Bureau of Customs.</p>
+                        </div>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="event-date">2019-2024</div>
+                        <img src="images/FEU_Tech_official_seal.png" alt="FEU Tech Logo" class="event-logo">
+                        <div class="event-copy">
+                            <p>BSc Computer Science at FEU Institute of Technology with a major in Software Engineering. I transferred here to continue my degree and this is where I specialized on AI/machine learning and web applications.</p>
+                        </div>
+                    </article>
+
+                    <article class="event-row">
+                        <div class="event-date">2018-2019</div>
+                        <img src="images/wup.png" alt="Wesleyan University-Philippines Logo" class="event-logo">
+                        <div class="event-copy">
+                            <p>BSc Computer Science at Wesleyan University-Philippines. I spent one year studying here, this is where I first got into software development such as web applications and algorithms.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="xp-statusbar">
+                <span>5 entries</span>
+                <span>Log: CareerHistory.evt</span>
+            </div>
+        </section>
+
+        <section class="xp-window" id="explorer-projects" aria-labelledby="title-projects">
+            <div class="xp-titlebar">
+                <div class="xp-titlebar-left">
+                    <span class="xp-title-badge" aria-hidden="true">EX</span>
+                    <h2 id="title-projects">C:\Projects\Useful - Windows Explorer</h2>
+                </div>
+                <div class="xp-window-controls" aria-hidden="true">
+                    <span class="xp-ctrl">_</span>
+                    <span class="xp-ctrl">□</span>
+                    <span class="xp-ctrl xp-ctrl-close">X</span>
+                </div>
+            </div>
+            <div class="xp-toolbar">
+                <span class="xp-btn" aria-hidden="true">Back</span>
+                <div class="xp-address">Address: C:\Projects\Useful\</div>
+                <a href="cpp-rust-projects.html" class="xp-btn xp-btn-accent">C++ &amp; Rust Projects →</a>
+            </div>
+            <div class="explorer-layout">
+                <aside class="task-pane" aria-label="Explorer common tasks">
+                    <div class="task-box">
+                        <h3 class="task-box-title">Project Tasks</h3>
+                        <div class="task-box-body">
+                            <a href="cpp-rust-projects.html">Open C++ &amp; Rust Folder</a>
+                            <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer">Browse GitHub Profile</a>
                         </div>
                     </div>
-                    <div class="flex flex-col md:flex-row gap-4 mt-4">
-                        <div class="w-full md:w-1/2">
-                            <img src="images/roamer-ralph.jpg" alt="Ralph with Project ROAMER"
-                                class="w-full h-full object-cover aspect-w-1 aspect-h-1">
+                    <div class="task-box">
+                        <h3 class="task-box-title">Other Places</h3>
+                        <div class="task-box-body">
+                            <a href="#system-properties">System Properties</a>
+                            <a href="#event-viewer">Event Viewer</a>
+                            <a href="#notepad-writing">writing.txt</a>
+                            <a href="#research-help">Research Paper</a>
                         </div>
-                        <div class="w-full md:w-1/2 grid grid-cols-2 gap-2">
-                            <img src="images/banana-disease.png" alt="Banana disease detection"
-                                class="w-full h-full object-cover">
-                            <img src="images/ppt.png" alt="Project ROAMER presentation"
-                                class="w-full h-full object-cover">
-                            <img src="images/yolo.png" alt="YOLO model output"
-                                class="w-full h-full object-cover col-span-2">
+                    </div>
+                    <div class="task-box">
+                        <h3 class="task-box-title">Details</h3>
+                        <div class="task-box-body">
+                            <span>6 featured builds</span>
+                            <span>Tip: Open Start menu to switch real XP themes.</span>
                         </div>
+                    </div>
+                </aside>
+                <div class="explorer-main">
+                    <div class="projects-grid">
+                        <article class="project-card">
+                            <img src="images/retro/video-lens.png" alt="Video Lens" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">Video Lens</h3>
+                                <p class="card-desc">I developed <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer">Video Lens</a>, an AI web application because I was tired of endlessly scrubbing through videos for the right information. It leverages Natural Language Processing (NLP) and Computer Vision with deep learning foundation models for searching, transcription, summarization, and topic detection.</p>
+                                <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <img src="images/retro/house.png" alt="Pasig House Prices" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">Pasig House Prices Prediction</h3>
+                                <p class="card-desc">I created <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer">Pasig House Prices Prediction</a> using real estate data from Kaggle, TensorFlow Decision Forests, and Gradient Boosted Trees, wrapped in a web app for instant estimated prices.</p>
+                                <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <img src="images/retro/earthquake.png" alt="Earthquake Visualization" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">Earthquake Visualization</h3>
+                                <p class="card-desc"><a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer">Global Earthquake Data Visualization</a> uses Python and Plotly to fetch USGS data and plot an interactive world map categorized by Richter scale magnitudes.</p>
+                                <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <img src="images/retro/image-colorizer.png" alt="Image Colorizer" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">Image Colorizer</h3>
+                                <p class="card-desc"><a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer">Image Colorizer</a> uses DeOldify's deep learning model in a desktop app that lets you pick a black-and-white photo, colorize it, and save the result.</p>
+                                <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <img src="images/retro/iss.png" alt="ISS Tracker" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">ISS Tracker</h3>
+                                <p class="card-desc"><a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer">International Space Station Tracker</a> uses the Open Notify API to track the ISS in real-time as it orbits Earth.</p>
+                                <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <img src="images/echo-logo.png" alt="ECHO AI Chatbot" class="card-img">
+                            <div class="card-content">
+                                <h3 class="card-title">ECHO AI Chatbot</h3>
+                                <p class="card-desc"><a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer">ECHO</a> is a simple web chatbot built with the OpenAI API to offer helpful, creative, and friendly responses.</p>
+                                <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="xp-btn">View on GitHub</a>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
+            <div class="xp-statusbar">
+                <span>6 objects</span>
+                <span>My Computer</span>
+            </div>
+        </section>
 
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2023-2024</div>
-                <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/invisible.png" alt="Invisible Hand Inc. Logo" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <p class="text-gray-600 text-xs md:text-sm lg:text-base">I was a Web Developer Intern at <a
-                                    href="https://www.facebook.com/invisiblehandinc" target="_blank" rel="noopener noreferrer"
-                                    class="text-blue-500 underline hover:underline">Invisible Hand Inc.</a>, where I
-                                developed and maintained a web application called <a
-                                    href="https://talacargosolutions.com/one-crystal" target="_blank" rel="noopener noreferrer"
-                                    class="text-blue-500 underline hover:underline">One Crystal Logistics</a>. Think of
-                                it like a delivery tracking system, but for businesses importing goods from other
-                                countries. Today, it helps them handle paperwork and transportation so their shipments
-                                get approved and released by the government's Bureau of Customs.
-                            </p>
-                        </div>
+        <div class="dual-windows">
+            <section class="xp-window" id="notepad-writing" aria-labelledby="title-writing">
+                <div class="xp-titlebar">
+                    <div class="xp-titlebar-left">
+                        <span class="xp-title-badge" aria-hidden="true">TX</span>
+                        <h2 id="title-writing">writing.txt - Notepad</h2>
                     </div>
+                    <div class="xp-window-controls" aria-hidden="true">
+                        <span class="xp-ctrl xp-ctrl-close">X</span>
+                    </div>
+                </div>
+                <div class="xp-body">
+                    <div class="xp-inset">
+                        <p class="notepad-intro">Here are some of my short blogs on Medium:</p>
+                        <ul class="notepad-list">
+                            <li>Feb 2022 - <a href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank" rel="noopener noreferrer">The Age of A.I.</a></li>
+                            <li>Feb 2022 - <a href="https://medium.com/@computeralph/path-to-a-free-self-taught-education-in-computer-science-9ee6a0b79fb1" target="_blank" rel="noopener noreferrer">Path to a free self-taught education in Computer Science</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="xp-window" id="research-help" aria-labelledby="title-research">
+                <div class="xp-titlebar">
+                    <div class="xp-titlebar-left">
+                        <span class="xp-title-badge" aria-hidden="true">?</span>
+                        <h2 id="title-research">Research - Publication Viewer</h2>
+                    </div>
+                    <div class="xp-window-controls" aria-hidden="true">
+                        <span class="xp-ctrl xp-ctrl-close">X</span>
+                    </div>
+                </div>
+                <div class="xp-body">
+                    <div class="xp-inset">
+                        <p class="research-title">
+                            <a href="https://www.researchgate.net/publication/379037487_Video_Content_Analysis_through_Computer_Vision_and_Natural_Language_Processing" target="_blank" rel="noopener noreferrer">Video Content Analysis through Computer Vision and Natural Language Processing</a>
+                            <span class="research-year">2023</span>
+                        </p>
+                        <p class="research-authors">Ralph Cajipe, Charles Santos, Kyle Español, Sally Segundo Jr., Kyle Baltazar</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <nav class="xp-taskbar" aria-label="Windows XP taskbar">
+        <button id="start-trigger" class="start-btn" type="button" commandfor="start-menu" command="toggle-popover" aria-expanded="false" aria-controls="start-menu">
+            <span class="start-btn-flag" aria-hidden="true">XP</span>
+            <span>start</span>
+        </button>
+
+        <div id="start-menu" popover="auto" aria-label="Start menu">
+            <div class="start-header">
+                <img src="images/ralfumi.jpg" alt="Ralph Cajipe">
+                <strong>Ralph Cajipe</strong>
+            </div>
+            <div class="start-columns">
+                <div class="start-col-left">
+                    <p class="start-section-label">Places</p>
+                    <a href="#system-properties" class="start-item">System Properties</a>
+                    <a href="#event-viewer" class="start-item">Event Viewer</a>
+                    <a href="#explorer-projects" class="start-item">Useful Projects</a>
+                    <a href="cpp-rust-projects.html" class="start-item">C++ &amp; Rust Folder</a>
+                    <a href="#notepad-writing" class="start-item">writing.txt</a>
+                    <a href="#research-help" class="start-item">Research Paper</a>
+                </div>
+                <div class="start-col-right">
+                    <p class="start-section-label">Display Properties</p>
+                    <button type="button" class="start-item" data-theme-choice="silver" aria-pressed="true">Luna Silver</button>
+                    <button type="button" class="start-item" data-theme-choice="royale" aria-pressed="false">Royale (2004)</button>
+                    <button type="button" class="start-item" data-theme-choice="olive" aria-pressed="false">Olive Green</button>
+                    <button type="button" class="start-item" data-theme-choice="zune" aria-pressed="false">Zune (2006)</button>
+                    <button type="button" class="start-item" data-theme-choice="noir" aria-pressed="false">Royale Noir</button>
+                    <p class="start-section-label">External</p>
+                    <a href="https://github.com/ralphcajipe" target="_blank" rel="noopener noreferrer" class="start-item">GitHub</a>
+                    <a href="https://www.linkedin.com/in/ralphcajipe/" target="_blank" rel="noopener noreferrer" class="start-item">LinkedIn</a>
+                    <a href="mailto:ralphcajipe@gmail.com" target="_blank" rel="noopener noreferrer" class="start-item">Email</a>
                 </div>
             </div>
-
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2019-2024</div>
-                <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/FEU_Tech_official_seal.png" alt="FEU Tech Logo"
-                                class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <p class="text-gray-600 text-xs md:text-sm lg:text-base">BSc Computer Science at FEU
-                                Institute of Technology with a major in Software Engineering. I transferred here to
-                                continue my degree and this is where I specialized on AI/machine learning and web
-                                applications.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="flex-shrink-0 w-24 text-left md:text-right text-gray-500">2018-2019</div>
-                <div class="flex-grow border-l-2 border-gray-300 pl-4 pb-4">
-                    <div class="flex items-center gap-4 mb-2">
-                        <div class="w-12 h-12 flex-shrink-0">
-                            <img src="images/wup.png" alt="Wesleyan University-Philippines Logo" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <p class="text-gray-600 text-xs md:text-sm lg:text-base">BSc Computer Science at Wesleyan
-                                University-Philippines. I spent one year studying here, this is where I first got into
-                                software development such as web applications and algorithms.</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="start-footer">
+                <button type="button" id="logoff-toggle" class="xp-btn">Log Off (Day/Night)</button>
             </div>
         </div>
 
-        <div class="bg-transparent p-0 mt-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-                <h2 class="text-2xl font-bold text-gray-900">useful projects</h2>
-                <a href="cpp-rust-projects.html" class="mt-4 md:mt-0 inline-block px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-200">C++ & Rust Projects →</a>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <img src="images/retro/video-lens.png" alt="Video Lens" class="card-img">
-                    <div class="card-content">
-                        <div class="card-title">Video Lens</div>
-                        <div class="card-desc long" id="desc-video-lens">I developed <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="card-link">Video Lens</a>, an AI web application because I was tired of endlessly scrubbing through videos for the right information. It leverages Natural Language Processing (NLP) and Computer Vision with deep learning foundation models to make life easier. Its four features (searching in video, transcription, summarization, and topic detection) ensure you find exactly what you need without breaking a sweat.</div>
-                        <a href="https://github.com/starkproj" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/retro/house.png" alt="Pasig House Prices" class="card-img">
-                    <div class="card-content">
-                        <div class="card-title">Pasig House Prices Prediction</div>
-                        <div class="card-desc long" id="desc-pasig">I created <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="card-link">Pasig House Prices Prediction</a> because window-shopping for houses in Pasig City made me wonder if I could predict the prices better than the ads. Using real estate data from Kaggle, I trained models with TensorFlow Decision Forests and Simple ML for Sheets, leveraging Gradient Boosted Trees as the backbone. To make it useful, I built a web app where users can input property details and instantly get an estimated price.</div>
-                        <a href="https://github.com/ralphcajipe/pasig-house-prices-prediction" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/retro/earthquake.png" alt="Earthquake Visualization" class="card-img">
-                    <div class="card-content">
-                        <div class="card-title">Earthquake Visualization</div>
-                        <div class="card-desc long" id="desc-earthquake">Okay, here's <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="card-link">Global Earthquake Data Visualization</a> because I wanted to see if the planet's tantrums could fit on a single map. Using Python and Plotly, it fetches data from the United States Geological Survey, processes earthquake details like magnitude and location from a JSON file, and generates an interactive world map. Earthquakes are neatly categorized by their Richter scale magnitudes.</div>
-                        <a href="https://github.com/ralphcajipe/earthquake-world-map" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/retro/image-colorizer.png" alt="Image Colorizer" class="card-img zoomed-img">
-                    <div class="card-content">
-                        <div class="card-title">Image Colorizer</div>
-                        <div class="card-desc long" id="desc-colorizer"><a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="card-link">Image Colorizer</a> takes black-and-white photos and asks, "What if history wasn't so gray?" Using DeOldify's deep learning model, this desktop app lets you pick an image, add color to it, and save the results.</div>
-                        <a href="https://github.com/ralphcajipe/image-colorizer#readme" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/retro/iss.png" alt="ISS Tracker" class="card-img">
-                    <div class="card-content">
-                        <div class="card-title">ISS Tracker</div>
-                        <div class="card-desc long" id="desc-iss"><a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="card-link">International Space Station Tracker</a> lets you keep tabs on the ISS as it orbits Earth. Using the Open Notify API, it tracks the ISS in real-time, so you can see when the space station passes overhead.</div>
-                        <a href="https://github.com/ralphcajipe/International-Space-Station-Tracker" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <img src="images/echo-logo.png" alt="ECHO AI Chatbot" class="card-img">
-                    <div class="card-content">
-                        <div class="card-title">ECHO AI Chatbot</div>
-                        <div class="card-desc long" id="desc-echo">In the age of AI, every developer should know how to build their own chatbot. <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="card-link">ECHO</a> is an AI chatbot built to offer helpful, creative, and friendly responses using the OpenAI API.</div>
-                        <a href="https://github.com/ralphcajipe/echo-ai" target="_blank" rel="noopener noreferrer" class="card-link">View on GitHub</a>
-                    </div>
-                </div>
-            </div>
+        <div class="taskbar-tasks">
+            <a href="#system-properties" class="task-pill task-pill-active">ralph.sys</a>
+            <a href="#event-viewer" class="task-pill">Event Viewer</a>
+            <a href="#explorer-projects" class="task-pill">C:\Projects</a>
+            <a href="cpp-rust-projects.html" class="task-pill">Systems</a>
         </div>
 
-        <div class="bg-white rounded-lg shadow-lg p-4 md:p-8 mt-8">
-            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">featured writing</h2>
-            <p class="text-gray-600 text-sm md:text-base mb-4">Here are some of my short blogs on Medium:</p>
-            <div class="space-y-2">
-                <div>
-                    <p class="text-gray-600 text-sm md:text-base">Feb 2022 - <a
-                            href="https://medium.com/@computeralph/the-age-of-a-i-a6766679d453" target="_blank" rel="noopener noreferrer"
-                            class="text-blue-500 underline hover:underline">The Age of A.I.</a></p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm md:text-base">Feb 2022 - <a
-                            href="https://medium.com/@computeralph/path-to-a-free-self-taught-education-in-computer-science-9ee6a0b79fb1"
-                            target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Path to a free self-taught
-                            education in Computer Science</a></p>
-                </div>
-            </div>
+        <div class="taskbar-tray" title="Philippine Standard Time (Asia/Manila)">
+            <span class="tray-tag">PHT</span>
+            <span id="tray-clock">--:--</span>
         </div>
-
-        <div class="bg-gray-200 rounded-lg shadow-lg p-4 md:p-8 mt-8">
-            <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-4">research</h2>
-            <div class="space-y-4">
-                <div class="flex flex-col md:flex-row gap-4">
-                    <div class="flex-grow border-l-4 border-gray-400 pl-4">
-                        <div class="mb-2">
-                            <p class="text-lg font-semibold text-sm md:text-base">
-                                <a href="https://www.researchgate.net/publication/379037487_Video_Content_Analysis_through_Computer_Vision_and_Natural_Language_Processing"
-                                    target="_blank" rel="noopener noreferrer" class="text-blue-500 underline hover:underline">Video Content
-                                    Analysis through Computer Vision and Natural Language Processing</a>
-                                <span class="text-green-500">2023</span>
-                            </p>
-                            <p class="text-red-700 text-sm md:text-base">Ralph Cajipe, Charles Santos, Kyle Español,
-                                Sally Segundo Jr., Kyle Baltazar</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </nav>
 </body>
 
 </html>
